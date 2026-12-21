@@ -2,8 +2,8 @@
   "meta": {
     "schema_version": "2.2",
     "title": "大学数学 · 微积分（上册）定义/定理知识图谱",
-    "scope": "第 1 章 函数、第 2 章 极限与连续、第 3 章 导数与微分、第 4 章 微分中值定理与导数的应用、第 5 章 积分",
-    "item_count": 164,
+    "scope": "第 1 章 函数、第 2 章 极限与连续、第 3 章 导数与微分、第 4 章 微分中值定理与导数的应用、第 5 章 积分、第 6 章 微分方程",
+    "item_count": 194,
     "batches": [
       {
         "batch": 1,
@@ -39,7 +39,7 @@
         "chapters": [
           "6"
         ],
-        "status": "not_started"
+        "status": "delivered"
       }
     ],
     "extracted_at": "2026-02-14",
@@ -495,7 +495,8 @@
         "def-2.8",
         "def-4.1",
         "def-4.2",
-        "def-5.1"
+        "def-5.1",
+        "def-6.5"
       ],
       "proof": {
         "in_book": true,
@@ -7533,7 +7534,11 @@
         "thm-4.14",
         "def-5.2",
         "thm-5.9",
-        "thm-5.12"
+        "thm-5.12",
+        "def-6.1",
+        "prop-6.8",
+        "prop-6.10",
+        "prop-6.15"
       ],
       "proof": {
         "in_book": true,
@@ -8133,7 +8138,12 @@
         "thm-5.7",
         "thm-5.13",
         "thm-5.16",
-        "thm-5.19"
+        "thm-5.19",
+        "prop-6.2",
+        "prop-6.5",
+        "thm-6.1",
+        "thm-6.3",
+        "prop-6.14"
       ],
       "proof": {
         "in_book": true,
@@ -8468,7 +8478,12 @@
         "prop-5.1",
         "thm-5.14",
         "thm-5.15",
-        "thm-5.18"
+        "thm-5.18",
+        "prop-6.3",
+        "prop-6.5",
+        "prop-6.6",
+        "prop-6.9",
+        "prop-6.14"
       ],
       "proof": {
         "in_book": true,
@@ -12427,7 +12442,12 @@
         "def-5.4",
         "thm-5.14",
         "thm-5.15",
-        "thm-5.16"
+        "thm-5.16",
+        "prop-6.1",
+        "prop-6.5",
+        "prop-6.7",
+        "prop-6.8",
+        "thm-6.3"
       ],
       "proof": {
         "in_book": true,
@@ -15245,6 +15265,2399 @@
           }
         ]
       }
+    },
+    {
+      "id": "def-6.1",
+      "type": "definition",
+      "number": "定义 6.1",
+      "name": "微分方程（常微分方程）与阶",
+      "name_en": "differential equation (ordinary) and its order",
+      "aliases": [
+        "微分方程",
+        "常微分方程",
+        "方程的阶",
+        "ODE",
+        "ordinary differential equation"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.1",
+      "section_title": "微分方程的基本概念",
+      "statement": "\\text{联系自变量 } x\\text{、未知函数 } y(x) \\text{ 及其导数（或微分）的方程称为微分方程；}\\\\\\text{当未知函数是一元函数时，称为常微分方程. 其一般形式为}\\\\F(x,y,y',\\cdots,y^{(n)})=0.\\\\\\text{微分方程中出现的未知函数导数的最高阶数称为方程的阶}.",
+      "symbols": [
+        {
+          "latex": "x",
+          "mean": "自变量"
+        },
+        {
+          "latex": "y(x)",
+          "mean": "未知函数（待求的函数）"
+        },
+        {
+          "latex": "n",
+          "mean": "方程的阶：出现过的最高阶导数的阶数"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-3.1",
+          "kind": "definition",
+          "note": "微分方程以导数为基本对象"
+        }
+      ],
+      "used_by": [
+        "def-6.2",
+        "def-6.3",
+        "prop-6.1",
+        "def-6.6"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{定义条款，无需证明：含未知函数及其导数的方程称为微分方程}",
+            "by": [
+              "def-3.1"
+            ],
+            "note": "导数的概念是微分方程的前提"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{马尔萨斯方程 } \\dfrac{dP}{dt}=rP \\text{ 是一阶方程；}\\text{下抛运动方程 } \\dfrac{d^2h}{dt^2}=-g \\text{ 是二阶方程}",
+            "by": [
+              "#1"
+            ],
+            "note": "最高阶导数分别是一阶与二阶"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{未知函数为一元函数时为常微分方程；本章只讨论常微分方程}",
+            "by": [
+              "#1"
+            ],
+            "note": "未知函数为多元函数时是偏微分方程，不在本章范围"
+          }
+        ]
+      }
+    },
+    {
+      "id": "def-6.2",
+      "type": "definition",
+      "number": "定义 6.2",
+      "name": "解、通解与特解",
+      "name_en": "solution, general solution and particular solution",
+      "aliases": [
+        "微分方程的解",
+        "通解",
+        "特解",
+        "general solution",
+        "particular solution"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.1",
+      "section_title": "微分方程的基本概念",
+      "statement": "\\text{若函数 } y=\\varphi(x) \\text{ 代入方程使其成为恒等式，则称其为微分方程的解.}\\\\\\text{若解中含有相互独立的任意常数，且个数等于方程的阶数，则称之为通解.}\\\\\\text{不含任意常数的解称为特解}.",
+      "symbols": [
+        {
+          "latex": "y=\\varphi(x)",
+          "mean": "代入方程后使等式成为恒等式的函数"
+        },
+        {
+          "latex": "C",
+          "mean": "任意常数；通解中常数的个数等于方程的阶数"
+        },
+        {
+          "latex": "\\text{特解}",
+          "mean": "不含任意常数的解，由定解条件确定"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-6.1",
+          "kind": "definition",
+          "note": "解的概念建立在微分方程之上"
+        }
+      ],
+      "used_by": [
+        "def-6.3",
+        "def-6.4",
+        "prop-6.1",
+        "prop-6.7"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{定义条款，无需证明：解是使方程成为恒等式的函数}",
+            "by": [
+              "def-6.1"
+            ],
+            "note": "检验一个函数是否为解，就是把它代回方程"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{通解含相互独立的任意常数，个数等于方程的阶数}",
+            "by": [
+              "#1"
+            ],
+            "note": "如 $P=Ce^{rt}$ 是一阶方程的通解，其中 $C$ 为任意常数"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{给定初值后由通解定出常数，得到特解}",
+            "by": [
+              "#2"
+            ],
+            "note": "特解不含任意常数"
+          }
+        ]
+      }
+    },
+    {
+      "id": "def-6.3",
+      "type": "definition",
+      "number": "定义 6.3",
+      "name": "定解条件与初值问题",
+      "name_en": "auxiliary conditions and initial value problem",
+      "aliases": [
+        "定解条件",
+        "初值条件",
+        "柯西条件",
+        "初值问题",
+        "柯西问题",
+        "initial value problem",
+        "Cauchy problem"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.1",
+      "section_title": "微分方程的基本概念",
+      "statement": "\\text{确定特解所需的条件称为定解条件；}\\\\\\text{自变量在定点处的定解条件称为初值条件（柯西条件），}\\text{求特解的问题称为初值问题（柯西问题）}.\\\\\\text{一般地，} n \\text{ 阶方程的初值问题为}\\\\\\begin{cases}F(x,y,y',\\cdots,y^{(n)})=0,\\\\y(x_0)=y_0,\\ y'(x_0)=y_1,\\ \\cdots,\\ y^{(n-1)}(x_0)=y_{n-1}.\\end{cases}",
+      "symbols": [
+        {
+          "latex": "x_0",
+          "mean": "初始时刻（定点）"
+        },
+        {
+          "latex": "y_0,\\dots,y_{n-1}",
+          "mean": "在 $x_0$ 处给定的函数值及各阶导数值"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-6.1",
+          "kind": "definition",
+          "note": "初值问题以 n 阶微分方程为对象"
+        },
+        {
+          "ref": "def-6.2",
+          "kind": "definition",
+          "note": "定解条件用于确定特解"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{定义条款：确定 } n \\text{ 阶方程的特解需要 } n \\text{ 个定解条件}",
+            "by": [
+              "def-6.2"
+            ],
+            "note": "条件个数与方程的阶数相匹配"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{若条件取在初始时刻 } x_0,\\ \\text{则称为初值条件；相应问题称初值问题}",
+            "by": [
+              "#1"
+            ],
+            "note": "例如下抛运动 $h(0)=H,\\ h'(0)=-v_0$"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{给定初值条件后，由通解确定任意常数，即得特解}",
+            "by": [
+              "#1",
+              "def-6.2"
+            ],
+            "note": "这是求解初值问题的基本路径"
+          }
+        ]
+      }
+    },
+    {
+      "id": "def-6.4",
+      "type": "definition",
+      "number": "定义 6.4",
+      "name": "积分曲线与积分曲线族",
+      "name_en": "integral curve and family of integral curves",
+      "aliases": [
+        "积分曲线",
+        "积分曲线族",
+        "integral curve"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.1",
+      "section_title": "微分方程的基本概念",
+      "statement": "\\text{微分方程的特解作为一元函数，其图形是一条曲线，称为积分曲线；}\\\\\\text{通解的图形为一族曲线，称为积分曲线族}.",
+      "symbols": [
+        {
+          "latex": "\\text{积分曲线}",
+          "mean": "对应于一个特解 $y=\\varphi(x)$ 的曲线"
+        },
+        {
+          "latex": "\\text{积分曲线族}",
+          "mean": "对应于含任意常数的通解的曲线族"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-6.2",
+          "kind": "definition",
+          "note": "积分曲线是特解的图形"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{特解 } y=\\varphi(x) \\text{ 的图形是一条曲线，称为积分曲线}",
+            "by": [
+              "def-6.2"
+            ],
+            "note": "解的几何意义"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{通解的图形是一族曲线，称为积分曲线族}",
+            "by": [
+              "def-6.2"
+            ],
+            "note": "常数取不同值得到不同的积分曲线"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-6.1",
+      "type": "proposition",
+      "number": "命题 6.1",
+      "name": "可分离变量方程及其解法",
+      "name_en": "separable differential equation",
+      "aliases": [
+        "可分离变量方程",
+        "分离变量法",
+        "变量分离",
+        "separable equation",
+        "separation of variables"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.2.1",
+      "section_title": "可分离变量方程",
+      "statement": "\\text{形如 } \\dfrac{dy}{dx}=\\varphi(x)\\psi(y)\\ \\text{（}\\varphi,\\psi\\text{ 连续）的方程}\\text{称为可分离变量方程}.\\\\\\text{当 } \\psi(y)\\ne 0 \\text{ 时分离变量并两边积分，得}\\\\\\int \\dfrac{dy}{\\psi(y)}=\\int \\varphi(x)\\,dx+C.\\\\\\text{若 } \\psi(y_0)=0,\\ \\text{则 } y=y_0 \\text{ 也是方程的解}.",
+      "symbols": [
+        {
+          "latex": "\\varphi(x)\\psi(y)",
+          "mean": "右端可分解为只含 $x$ 与只含 $y$ 的两个因子的乘积"
+        },
+        {
+          "latex": "\\int \\dfrac{dy}{\\psi(y)}",
+          "mean": "左边对 $y$ 积分；右边对 $x$ 积分"
+        },
+        {
+          "latex": "C",
+          "mean": "积分常数，单独表示"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-5.2",
+          "kind": "proof",
+          "note": "两边积分求原函数"
+        },
+        {
+          "ref": "def-6.1",
+          "kind": "definition",
+          "note": "可分离变量方程是一阶微分方程"
+        },
+        {
+          "ref": "def-6.2",
+          "kind": "definition",
+          "note": "通解与常数解的概念"
+        }
+      ],
+      "used_by": [
+        "prop-6.2",
+        "prop-6.3",
+        "prop-6.5",
+        "prop-6.9",
+        "thm-6.3"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "分离变量后两边积分；并检查使 ψ(y)=0 的常数解",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\psi(y)\\ne 0 \\text{ 时，方程可写为 } \\dfrac{dy}{\\psi(y)}=\\varphi(x)\\,dx",
+            "by": [
+              "def-6.1"
+            ],
+            "note": "两边同除以 $\\psi(y)$ 并乘以 $dx$"
+          },
+          {
+            "id": "2",
+            "claim": "\\int \\dfrac{dy}{\\psi(y)}=\\int \\varphi(x)\\,dx+C",
+            "by": [
+              "#1",
+              "def-5.2"
+            ],
+            "note": "两边求原函数；左边看作 $y$ 的函数，右边看作 $x$ 的函数"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{上式确定了 } y \\text{ 与 } x \\text{ 的隐式关系，通常即给出通解}",
+            "by": [
+              "#2"
+            ],
+            "note": "若能从隐式关系解出 $y$，则得到显式通解"
+          },
+          {
+            "id": "4",
+            "claim": "\\psi(y_0)=0\\ \\Rightarrow\\ y\\equiv y_0 \\text{ 也是解（可能不在通解中）}",
+            "by": [
+              "#1",
+              "def-6.2"
+            ],
+            "note": "分离变量时除以 $\\psi(y)$ 会漏掉这些常数解，需单独检查"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-6.2",
+      "type": "proposition",
+      "number": "命题 6.2",
+      "name": "齐次微分方程及其解法",
+      "name_en": "homogeneous differential equation (first order)",
+      "aliases": [
+        "齐次微分方程",
+        "齐次方程",
+        "homogeneous equation",
+        "y'=g(y/x)"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.2.2",
+      "section_title": "齐次微分方程和其他可化为可分离变量形式的方程",
+      "statement": "\\text{若 } y'=f(x,y) \\text{ 可写成 } y'=g\\left(\\dfrac{y}{x}\\right)\\ \\text{（}g\\text{ 连续），}\\text{则称为齐次微分方程}.\\\\\\text{令 } y=xu,\\ \\text{则 } y'=u+xu',\\ \\text{方程化为可分离变量方程}\\\\x\\dfrac{du}{dx}=g(u)-u.\\\\\\text{解出 } u \\text{ 后以 } u=\\dfrac{y}{x} \\text{ 代回，即得原方程的解}.",
+      "symbols": [
+        {
+          "latex": "u=\\dfrac{y}{x}",
+          "mean": "新未知函数，把齐次方程化为可分离变量方程"
+        },
+        {
+          "latex": "x\\dfrac{du}{dx}=g(u)-u",
+          "mean": "分离变量后两边积分即可求出 $u$"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "thm-3.3",
+          "kind": "proof",
+          "note": "y=xu 求导用乘积求导法则"
+        },
+        {
+          "ref": "prop-6.1",
+          "kind": "proof",
+          "note": "齐次方程化为可分离变量方程"
+        }
+      ],
+      "used_by": [
+        "prop-6.4"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "作代换 y=xu 化为可分离变量方程",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{令 } y=xu,\\ \\text{则 } y'=u+xu'",
+            "by": [
+              "thm-3.3"
+            ],
+            "note": "乘积的求导法则"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{代入 } y'=g(y/x)\\ \\text{得 } u+xu'=g(u)",
+            "by": [
+              "#1"
+            ],
+            "note": "$y/x=u$，方程只含 $u$ 与 $x$"
+          },
+          {
+            "id": "3",
+            "claim": "\\dfrac{du}{g(u)-u}=\\dfrac{dx}{x}",
+            "by": [
+              "#2",
+              "prop-6.1"
+            ],
+            "note": "已化为可分离变量方程"
+          },
+          {
+            "id": "4",
+            "claim": "\\text{积分求出 } u \\text{ 后，以 } u=\\dfrac{y}{x} \\text{ 代回}",
+            "by": [
+              "#3",
+              "prop-6.1"
+            ],
+            "note": "代回是必要的一步，因为原未知函数是 $y$"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-6.3",
+      "type": "proposition",
+      "number": "命题 6.3",
+      "name": "形如 y'=f(ax+by+c) 的方程",
+      "name_en": "equation of the form y' = f(ax + by + c)",
+      "aliases": [
+        "y'=f(ax+by+c)",
+        "线性代换化可分离变量",
+        "ax+by+c 型方程"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.2.2",
+      "section_title": "齐次微分方程和其他可化为可分离变量形式的方程",
+      "statement": "\\text{形如 } y'=f(ax+by+c)\\ (b\\ne 0)\\ \\text{的方程，令 } u=ax+by+c,\\ \\text{则}\\\\\\dfrac{du}{dx}=a+b\\,f(u),\\\\\\text{方程化为可分离变量方程 } \\dfrac{du}{a+bf(u)}=dx.",
+      "symbols": [
+        {
+          "latex": "u=ax+by+c",
+          "mean": "新未知函数，把右端化为只含 $u$ 的函数"
+        },
+        {
+          "latex": "b\\ne 0",
+          "mean": "保证 $u$ 中确实含 $y$，否则方程退化为直接积分型"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "thm-3.4",
+          "kind": "proof",
+          "note": "u=ax+by+c 用链式法则求导"
+        },
+        {
+          "ref": "prop-6.1",
+          "kind": "proof",
+          "note": "化为可分离变量方程"
+        }
+      ],
+      "used_by": [
+        "prop-6.4"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "令 u=ax+by+c，把方程化为可分离变量方程",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{令 } u=ax+by+c,\\ \\text{则 } \\dfrac{du}{dx}=a+b\\dfrac{dy}{dx}",
+            "by": [
+              "thm-3.4"
+            ],
+            "note": "复合函数求导（链式法则）"
+          },
+          {
+            "id": "2",
+            "claim": "\\dfrac{du}{dx}=a+b\\,f(u)",
+            "by": [
+              "#1"
+            ],
+            "note": "把 $y'=f(u)$ 代入"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{这是可分离变量方程，积分得 } \\int\\dfrac{du}{a+bf(u)}=x+C",
+            "by": [
+              "#2",
+              "prop-6.1"
+            ],
+            "note": "解出 $u$ 后再代回 $u=ax+by+c$"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-6.4",
+      "type": "proposition",
+      "number": "命题 6.4",
+      "name": "分式型方程的化归",
+      "name_en": "equation with linear-fractional right-hand side",
+      "aliases": [
+        "分式型方程",
+        "a1x+b1y+c1 型",
+        "可化为齐次方程的方程"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.2.2",
+      "section_title": "齐次微分方程和其他可化为可分离变量形式的方程",
+      "statement": "\\text{形如 } \\dfrac{dy}{dx}=f\\left(\\dfrac{a_1x+b_1y+c_1}{a_2x+b_2y+c_2}\\right)\\ \\text{的方程：}\\\\\\text{(1) 若 } c_1=c_2=0,\\ \\text{已是齐次方程；}\\\\\\text{(2) 若 } c_1,c_2 \\text{ 不全为零且 } \\dfrac{a_1}{a_2}=\\dfrac{b_1}{b_2}=\\lambda,\\ \\text{令 } u=a_2x+b_2y,\\ \\text{化为可分离变量方程；}\\\\\\text{(3) 若 } \\dfrac{a_1}{a_2}\\ne\\dfrac{b_1}{b_2},\\ \\text{解方程组 } a_1x+b_1y+c_1=0,\\ a_2x+b_2y+c_2=0\\ \\text{得 } (x_0,y_0),\\\\\\text{令 } X=x-x_0,\\ Y=y-y_0,\\ \\text{则化为齐次方程}.",
+      "symbols": [
+        {
+          "latex": "(x_0,y_0)",
+          "mean": "两条直线的交点，平移后常数项消失"
+        },
+        {
+          "latex": "X=x-x_0,\\ Y=y-y_0",
+          "mean": "坐标平移；方程变为齐次式"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "prop-6.2",
+          "kind": "proof",
+          "note": "化为齐次方程后用 y=xu"
+        },
+        {
+          "ref": "prop-6.3",
+          "kind": "proof",
+          "note": "系数成比例时化为可分离变量方程"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "按系数是否成比例分类，分别化归为齐次或可分离变量方程",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "c_1=c_2=0\\ \\text{时右端只依赖 } y/x,\\ \\text{是齐次方程}",
+            "by": [
+              "prop-6.2"
+            ],
+            "note": "直接用例 6.2 的代换 $y=xu$"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{系数成比例时 } a_1x+b_1y+c_1=\\lambda(a_2x+b_2y)+c_1,\\ \\text{右端只依赖 } u=a_2x+b_2y",
+            "by": [
+              "prop-6.3"
+            ],
+            "note": "化为 $u'=a_2+b_2f(u,\\cdot)$ 型，是可分离变量方程"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{两直线相交时，平移 } (x_0,y_0) \\text{ 后常数项为零}",
+            "by": [
+              "#1"
+            ],
+            "note": "由交点方程得 $a_1X+b_1Y+c_1=0$ 型齐次化"
+          },
+          {
+            "id": "4",
+            "claim": "\\text{平移后方程成为齐次方程，再用 } Y=Xu \\text{ 求解}",
+            "by": [
+              "#3",
+              "prop-6.2"
+            ],
+            "note": "最后把 $X=x-x_0,\\ Y=y-y_0$ 代回"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-6.5",
+      "type": "proposition",
+      "number": "命题 6.5",
+      "name": "一阶线性微分方程的通解公式",
+      "name_en": "general solution of a first-order linear ODE",
+      "aliases": [
+        "一阶线性微分方程",
+        "一阶线性方程的通解",
+        "常数变易法",
+        "积分因子",
+        "first-order linear ODE",
+        "integrating factor",
+        "variation of constants"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.2.3",
+      "section_title": "一阶线性微分方程",
+      "statement": "\\text{形如 } y'+P(x)y=Q(x)\\ \\text{（}P,Q\\text{ 连续）的方程称为一阶线性微分方程}.\\\\\\text{其通解为 } y=e^{-\\int P(x)\\,dx}\\left(\\int Q(x)e^{\\int P(x)\\,dx}\\,dx+C\\right),\\\\\\text{其中 } \\int P(x)\\,dx \\text{ 表示 } P(x) \\text{ 的一个原函数}.\\\\Q\\equiv 0 \\text{ 时为齐次方程，通解 } y=Ce^{-\\int P(x)\\,dx}.",
+      "symbols": [
+        {
+          "latex": "P(x),Q(x)",
+          "mean": "连续函数；$Q(x)$ 称为非齐次项或自由项"
+        },
+        {
+          "latex": "e^{-\\int P\\,dx}",
+          "mean": "齐次方程的通解因子"
+        },
+        {
+          "latex": "C(x)",
+          "mean": "常数变易法中的待定函数，替换齐次通解中的常数 $C$"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "thm-3.3",
+          "kind": "proof",
+          "note": "常数变易法中乘积求导"
+        },
+        {
+          "ref": "thm-3.4",
+          "kind": "proof",
+          "note": "复合函数求导"
+        },
+        {
+          "ref": "def-5.2",
+          "kind": "proof",
+          "note": "积分求出待定函数 C(x)"
+        },
+        {
+          "ref": "prop-6.1",
+          "kind": "proof",
+          "note": "齐次方程按可分离变量求解"
+        }
+      ],
+      "used_by": [
+        "prop-6.6"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "先解齐次方程，再用常数变易法求非齐次方程的通解",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "Q\\equiv 0 \\text{ 时 } \\dfrac{dy}{y}=-P(x)\\,dx,\\ \\text{积分得 } y=Ce^{-\\int P\\,dx}",
+            "by": [
+              "prop-6.1"
+            ],
+            "note": "齐次方程是可分离变量方程"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{设非齐次方程的解为 } y=C(x)e^{-\\int P\\,dx}",
+            "by": [
+              "#1"
+            ],
+            "note": "常数变易法：把齐次通解中的常数换成待定函数 $C(x)$"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{代入得 } C'(x)e^{-\\int P\\,dx}=Q(x)",
+            "by": [
+              "#2",
+              "thm-3.3",
+              "thm-3.4"
+            ],
+            "note": "乘积求导后，含 $C$ 的项由齐次方程抵消，只剩 $C'$"
+          },
+          {
+            "id": "4",
+            "claim": "C'(x)=Q(x)e^{\\int P\\,dx},\\quad C(x)=\\int Q(x)e^{\\int P\\,dx}\\,dx+C",
+            "by": [
+              "#3",
+              "def-5.2"
+            ],
+            "note": "两边积分；这里的 $\\int P\\,dx$ 取一个原函数"
+          },
+          {
+            "id": "5",
+            "claim": "y=e^{-\\int P\\,dx}\\left(\\int Q(x)e^{\\int P\\,dx}\\,dx+C\\right)",
+            "by": [
+              "#4"
+            ],
+            "note": "代回得到通解公式；它等于一个特解加齐次通解"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-6.6",
+      "type": "proposition",
+      "number": "命题 6.6",
+      "name": "伯努利方程及其解法",
+      "name_en": "Bernoulli differential equation",
+      "aliases": [
+        "伯努利方程",
+        "Bernoulli equation",
+        "Bernoulli 微分方程"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.2.3",
+      "section_title": "一阶线性微分方程",
+      "statement": "\\text{形如 } y'+P(x)y=Q(x)y^{\\alpha}\\ (\\alpha\\ne 0,1)\\ \\text{的方程称为伯努利方程}.\\\\\\text{令 } z=y^{1-\\alpha},\\ \\text{则 } z'+(1-\\alpha)P(x)z=(1-\\alpha)Q(x),\\\\\\text{这是一阶线性方程；解出 } z \\text{ 后由 } y=z^{1/(1-\\alpha)} \\text{ 回代}.",
+      "symbols": [
+        {
+          "latex": "\\alpha",
+          "mean": "指数参数；$\\alpha=0$ 时线性、$\\alpha=1$ 时可分离，均单独处理"
+        },
+        {
+          "latex": "z=y^{1-\\alpha}",
+          "mean": "把伯努利方程化为一阶线性方程的代换"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "thm-3.4",
+          "kind": "proof",
+          "note": "令 z=y^(1-α) 时用链式法则"
+        },
+        {
+          "ref": "prop-6.5",
+          "kind": "proof",
+          "note": "化为一阶线性方程后按公式求解"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "令 z=y^(1-α) 化为一阶线性方程，再按公式求解",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{令 } z=y^{1-\\alpha},\\ \\text{则 } z'=(1-\\alpha)y^{-\\alpha}y'",
+            "by": [
+              "thm-3.4"
+            ],
+            "note": "复合函数求导"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{方程两边乘 } (1-\\alpha)y^{-\\alpha}\\ \\text{得 } z'+(1-\\alpha)P(x)z=(1-\\alpha)Q(x)",
+            "by": [
+              "#1"
+            ],
+            "note": "整理成一阶线性方程的标准形式"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{按一阶线性方程求出 } z,\\ \\text{再由 } y=z^{1/(1-\\alpha)} \\text{ 回代}",
+            "by": [
+              "#2",
+              "prop-6.5"
+            ],
+            "note": "注意 $y=0$ 也是原方程的解（$\\alpha>0$ 时）"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-6.7",
+      "type": "proposition",
+      "number": "命题 6.7",
+      "name": "形如 y^(n)=f(x) 的方程",
+      "name_en": "equation of the form y^(n) = f(x)",
+      "aliases": [
+        "y^(n)=f(x) 型",
+        "逐次积分型",
+        "直接积分型高阶方程"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.3",
+      "section_title": "某些可降阶的高阶微分方程",
+      "statement": "\\text{形如 } y^{(n)}=f(x) \\text{ 的方程，逐次积分：}\\\\y^{(n-1)}=\\int f(x)\\,dx+C_1,\\\\\\text{重复 } n \\text{ 次即可求出含 } n \\text{ 个任意常数的通解}.",
+      "symbols": [
+        {
+          "latex": "y^{(n)}",
+          "mean": "未知函数的 $n$ 阶导数"
+        },
+        {
+          "latex": "C_1,\\dots,C_n",
+          "mean": "每次积分产生一个任意常数"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-5.2",
+          "kind": "proof",
+          "note": "逐次积分"
+        },
+        {
+          "ref": "def-6.2",
+          "kind": "definition",
+          "note": "通解含 n 个任意常数"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "每积分一次方程降一阶，共积分 n 次",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "y^{(n-1)}=\\int f(x)\\,dx+C_1",
+            "by": [
+              "def-5.2"
+            ],
+            "note": "对 $y^{(n)}=f(x)$ 两边求不定积分"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{重复该步骤 } n \\text{ 次，依次得到 } y^{(n-2)},\\dots,y",
+            "by": [
+              "#1"
+            ],
+            "note": "每步出现一个新的任意常数"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{通解含 } n \\text{ 个相互独立的任意常数}",
+            "by": [
+              "#2",
+              "def-6.2"
+            ],
+            "note": "与方程的阶数一致"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-6.8",
+      "type": "proposition",
+      "number": "命题 6.8",
+      "name": "形如 y''=f(x,y') 的方程（不显含 y）",
+      "name_en": "equation of the form y'' = f(x, y')",
+      "aliases": [
+        "不显含 y 的方程",
+        "y''=f(x,y') 型",
+        "降阶法（缺 y）"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.3",
+      "section_title": "某些可降阶的高阶微分方程",
+      "statement": "\\text{形如 } y''=f(x,y') \\text{ 的方程（不显含 } y\\text{）：令 } y'=p(x),\\ \\text{则 } y''=\\dfrac{dp}{dx},\\ \\text{方程化为}\\\\\\dfrac{dp}{dx}=f(x,p).\\\\\\text{解出 } p=p(x,C_1) \\text{ 后，再积分 } y=\\int p\\,dx+C_2.",
+      "symbols": [
+        {
+          "latex": "p(x)=y'",
+          "mean": "把二阶方程降为一阶方程的代换"
+        },
+        {
+          "latex": "\\dfrac{dp}{dx}=f(x,p)",
+          "mean": "关于 $p$ 与 $x$ 的一阶方程"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-3.1",
+          "kind": "proof",
+          "note": "令 y'=p(x) 用导数记号"
+        },
+        {
+          "ref": "def-5.2",
+          "kind": "proof",
+          "note": "再积分一次得到 y"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "令 y'=p(x) 把二阶方程降为一阶方程",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{令 } y'=p(x),\\ \\text{则 } y''=\\dfrac{dp}{dx}",
+            "by": [
+              "def-3.1"
+            ],
+            "note": "$p$ 是 $x$ 的函数"
+          },
+          {
+            "id": "2",
+            "claim": "\\dfrac{dp}{dx}=f(x,p)",
+            "by": [
+              "#1"
+            ],
+            "note": "方程化为关于 $p$ 的一阶方程，可解时求出 $p$"
+          },
+          {
+            "id": "3",
+            "claim": "y=\\int p(x,C_1)\\,dx+C_2",
+            "by": [
+              "#2",
+              "def-5.2"
+            ],
+            "note": "再积分一次即得 $y$；通解含两个任意常数"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-6.9",
+      "type": "proposition",
+      "number": "命题 6.9",
+      "name": "形如 y''=f(y,y') 的方程（不显含 x）",
+      "name_en": "equation of the form y'' = f(y, y')",
+      "aliases": [
+        "不显含 x 的方程",
+        "y''=f(y,y') 型",
+        "降阶法（缺 x）"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.3",
+      "section_title": "某些可降阶的高阶微分方程",
+      "statement": "\\text{形如 } y''=f(y,y') \\text{ 的方程（不显含 } x\\text{）：令 } y'=p(y),\\ \\text{则}\\\\y''=\\dfrac{dp}{dx}=\\dfrac{dp}{dy}\\dfrac{dy}{dx}=p\\dfrac{dp}{dy},\\\\\\text{方程化为以 } y \\text{ 为自变量的一阶方程}\\\\p\\dfrac{dp}{dy}=f(y,p),\\\\\\text{解出 } p=p(y,C_1) \\text{ 后，由 } \\dfrac{dy}{dx}=p(y) \\text{ 分离变量求出 } y.",
+      "symbols": [
+        {
+          "latex": "p=p(y)",
+          "mean": "把 $y'$ 看作 $y$ 的函数，这是本类型的关键"
+        },
+        {
+          "latex": "y''=p\\dfrac{dp}{dy}",
+          "mean": "链式法则给出的降阶公式"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "thm-3.4",
+          "kind": "proof",
+          "note": "y''=p dp/dy 用链式法则"
+        },
+        {
+          "ref": "prop-6.1",
+          "kind": "proof",
+          "note": "由 dy/dx=p(y) 分离变量"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "令 y'=p(y)，用链式法则把方程降为以 y 为自变量的一阶方程",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{令 } y'=p(y),\\ \\text{则 } y''=\\dfrac{dp}{dx}=\\dfrac{dp}{dy}\\cdot\\dfrac{dy}{dx}=p\\dfrac{dp}{dy}",
+            "by": [
+              "thm-3.4"
+            ],
+            "note": "链式法则；注意这里 $p$ 是 $y$ 的函数"
+          },
+          {
+            "id": "2",
+            "claim": "p\\dfrac{dp}{dy}=f(y,p)",
+            "by": [
+              "#1"
+            ],
+            "note": "以 $y$ 为自变量的一阶方程"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{解出 } p \\text{ 后，由 } \\dfrac{dy}{dx}=p(y) \\text{ 分离变量积分}",
+            "by": [
+              "#2",
+              "prop-6.1"
+            ],
+            "note": "再次积分得到 $y$；通解含两个任意常数"
+          }
+        ]
+      }
+    },
+    {
+      "id": "def-6.6",
+      "type": "definition",
+      "number": "定义 6.6",
+      "name": "线性微分方程（齐次与非齐次）",
+      "name_en": "linear differential equation (homogeneous and nonhomogeneous)",
+      "aliases": [
+        "线性微分方程",
+        "n 阶线性微分方程",
+        "线性齐次微分方程",
+        "非齐次项",
+        "linear differential equation"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.4",
+      "section_title": "线性微分方程解的结构",
+      "statement": "\\text{若微分方程各项中关于未知函数及其导数都是一次的，则称其为线性微分方程}.\\\\n \\text{ 阶线性微分方程的标准形式为}\\\\y^{(n)}+p_1(x)y^{(n-1)}+\\cdots+p_{n-1}(x)y'+p_n(x)y=f(x),\\\\\\text{其中 } p_1,\\dots,p_n \\text{ 为方程的系数，}f(x) \\text{ 为非齐次项；}f\\equiv 0 \\text{ 时称为线性齐次微分方程}.",
+      "symbols": [
+        {
+          "latex": "p_1(x),\\dots,p_n(x)",
+          "mean": "方程系数，均为连续函数"
+        },
+        {
+          "latex": "f(x)",
+          "mean": "非齐次项；$f\\equiv 0$ 时为对应的齐次方程"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-6.1",
+          "kind": "definition",
+          "note": "线性微分方程是微分方程的一类"
+        }
+      ],
+      "used_by": [
+        "thm-6.1",
+        "def-6.7",
+        "thm-6.3",
+        "prop-6.12"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{定义条款：未知函数及其各阶导数都是一次的方程称为线性微分方程}",
+            "by": [
+              "def-6.1"
+            ],
+            "note": "标准形式中最高阶导数的系数已化为 1"
+          },
+          {
+            "id": "2",
+            "claim": "f(x)\\equiv 0 \\text{ 时称为线性齐次方程；否则称为线性非齐次方程}",
+            "by": [
+              "#1"
+            ],
+            "note": "齐次与非齐次只差在非齐次项是否为零"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{线性方程的解叠加后仍满足线性性（见定理 6.1）}",
+            "by": [
+              "#1"
+            ],
+            "note": "这是线性方程解的结构理论的基础"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thm-6.1",
+      "type": "theorem",
+      "number": "定理 6.1",
+      "name": "叠加原理",
+      "name_en": "superposition principle",
+      "aliases": [
+        "叠加原理",
+        "线性方程的叠加原理",
+        "superposition principle"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.4",
+      "section_title": "线性微分方程解的结构",
+      "statement": "\\text{若 } y_1(x),y_2(x) \\text{ 分别是方程 } L[y]=f_1(x),\\ L[y]=f_2(x) \\text{ 的解，}\\\\\\text{其中 } L[y]=y^{(n)}+p_1(x)y^{(n-1)}+\\cdots+p_n(x)y,\\\\\\text{则 } C_1y_1+C_2y_2 \\text{ 是方程 } L[y]=C_1f_1(x)+C_2f_2(x) \\text{ 的解}.",
+      "symbols": [
+        {
+          "latex": "L[y]",
+          "mean": "$n$ 阶线性微分算子：把函数映成方程左端"
+        },
+        {
+          "latex": "C_1,C_2",
+          "mean": "任意常数"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "thm-3.3",
+          "kind": "proof",
+          "note": "线性性来自求导运算的线性性"
+        },
+        {
+          "ref": "def-6.6",
+          "kind": "definition",
+          "note": "叠加原理针对线性微分方程"
+        }
+      ],
+      "used_by": [
+        "cor-6.1",
+        "thm-6.4",
+        "thm-6.6",
+        "prop-6.13"
+      ],
+      "proof": {
+        "in_book": false,
+        "method": "本库补写：利用求导运算的线性性验证",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "L[C_1y_1+C_2y_2]=C_1L[y_1]+C_2L[y_2]",
+            "by": [
+              "def-6.6",
+              "thm-3.3"
+            ],
+            "note": "求导运算是线性的，故线性微分算子也线性"
+          },
+          {
+            "id": "2",
+            "claim": "L[y_1]=f_1(x),\\ L[y_2]=f_2(x)",
+            "by": [
+              "#1"
+            ],
+            "note": "已知 $y_1,y_2$ 分别是两个方程的解"
+          },
+          {
+            "id": "3",
+            "claim": "L[C_1y_1+C_2y_2]=C_1f_1(x)+C_2f_2(x)",
+            "by": [
+              "#1",
+              "#2"
+            ],
+            "note": "代入即得，故叠加原理成立"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cor-6.1",
+      "type": "corollary",
+      "number": "推论 6.1",
+      "name": "齐次线性方程解的线性组合仍是解",
+      "name_en": "linear combinations of solutions of a homogeneous linear ODE",
+      "aliases": [
+        "齐次方程解的线性组合",
+        "叠加原理的推论",
+        "线性组合仍是解"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.4.1",
+      "section_title": "二阶线性齐次微分方程解的结构",
+      "statement": "\\text{若 } y_1(x),y_2(x) \\text{ 是线性齐次方程 } y^{(n)}+p_1(x)y^{(n-1)}+\\cdots+p_n(x)y=0 \\text{ 的解，}\\\\\\text{则 } C_1y_1+C_2y_2\\ (C_1,C_2 \\text{ 为任意常数}) \\text{ 也是此方程的解}.",
+      "symbols": [
+        {
+          "latex": "f\\equiv 0",
+          "mean": "齐次方程的非齐次项为零"
+        },
+        {
+          "latex": "C_1y_1+C_2y_2",
+          "mean": "齐次方程的解对线性组合封闭"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "thm-6.1",
+          "kind": "proof",
+          "note": "取非齐次项为零即得推论"
+        }
+      ],
+      "used_by": [
+        "thm-6.2",
+        "thm-6.4",
+        "thm-6.5",
+        "prop-6.10",
+        "prop-6.11",
+        "prop-6.13"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "在叠加原理中取 f₁=f₂=0",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "L[y_1]=0,\\ L[y_2]=0",
+            "by": [
+              "thm-6.1"
+            ],
+            "note": "齐次方程的非齐次项为零"
+          },
+          {
+            "id": "2",
+            "claim": "L[C_1y_1+C_2y_2]=C_1L[y_1]+C_2L[y_2]=0",
+            "by": [
+              "#1",
+              "thm-6.1"
+            ],
+            "note": "由叠加原理取 $f_1=f_2=0$"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{故 } C_1y_1+C_2y_2 \\text{ 也是齐次方程的解}",
+            "by": [
+              "#2"
+            ],
+            "note": "齐次方程的解构成线性空间，见定理 6.2 的说明"
+          }
+        ]
+      }
+    },
+    {
+      "id": "def-6.5",
+      "type": "definition",
+      "number": "定义 6.5",
+      "name": "线性相关与线性无关（函数组）",
+      "name_en": "linearly dependent and linearly independent functions",
+      "aliases": [
+        "线性相关",
+        "线性无关",
+        "函数组的线性相关性",
+        "linearly independent"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.4.1",
+      "section_title": "二阶线性齐次微分方程解的结构",
+      "statement": "\\text{设 } y_1(x),\\dots,y_n(x) \\text{ 是区间 } I \\text{ 上的函数. 若存在不全为零的常数 } k_1,\\dots,k_n,\\ \\text{使得}\\\\k_1y_1(x)+\\cdots+k_ny_n(x)\\equiv 0,\\quad \\forall x\\in I,\\\\\\text{则称它们线性相关；否则称线性无关}.\\\\\\text{两个函数线性相关} \\iff \\text{其中一个是另一个的常数倍}.",
+      "symbols": [
+        {
+          "latex": "k_1,\\dots,k_n",
+          "mean": "不全为零的常数；若只有全都为零才成立则线性无关"
+        },
+        {
+          "latex": "\\equiv 0",
+          "mean": "在区间 $I$ 上恒等于零"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-1.4",
+          "kind": "definition",
+          "note": "线性相关性是函数之间的关系"
+        }
+      ],
+      "used_by": [
+        "thm-6.2",
+        "def-6.7",
+        "thm-6.3",
+        "thm-6.5",
+        "prop-6.11"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{定义条款：若存在不全为零的常数使线性组合恒为零，则线性相关}",
+            "by": [
+              "def-1.4"
+            ],
+            "note": "线性相关性是函数之间的一种关系"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{两个函数 } y_1,y_2 \\text{ 线性相关} \\iff \\text{其中一个是另一个的常数倍}",
+            "by": [
+              "#1"
+            ],
+            "note": "若 $k_1y_1+k_2y_2=0$ 且 $k_1\\ne 0$，则 $y_1=-(k_2/k_1)y_2$"
+          },
+          {
+            "id": "3",
+            "claim": "e^{a_1x},e^{a_2x}\\ (a_1\\ne a_2) \\text{ 线性无关}",
+            "by": [
+              "#1"
+            ],
+            "note": "一个不是另一个的常数倍"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thm-6.2",
+      "type": "theorem",
+      "number": "定理 6.2",
+      "name": "二阶线性齐次方程解的结构",
+      "name_en": "structure of solutions of a second-order linear homogeneous ODE",
+      "aliases": [
+        "二阶线性齐次方程解的结构",
+        "基本解组与通解",
+        "线性齐次方程通解定理"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.4.1",
+      "section_title": "二阶线性齐次微分方程解的结构",
+      "statement": "\\text{设 } y_1(x),y_2(x) \\text{ 是 } y''+p(x)y'+q(x)y=0\\ \\text{的两个线性无关的解（基本解组），则其通解为}\\\\y=C_1y_1(x)+C_2y_2(x)\\quad(C_1,C_2 \\text{ 为任意常数}),\\\\\\text{它给出了方程的所有解}.",
+      "symbols": [
+        {
+          "latex": "y_1,y_2",
+          "mean": "方程的两个线性无关的解（基本解组）"
+        },
+        {
+          "latex": "C_1,C_2",
+          "mean": "相互独立的任意常数"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "cor-6.1",
+          "kind": "proof",
+          "note": "齐次方程解的线性组合仍是解"
+        },
+        {
+          "ref": "def-6.5",
+          "kind": "definition",
+          "note": "定理条件需要两个线性无关的解"
+        }
+      ],
+      "used_by": [
+        "thm-6.4",
+        "prop-6.10"
+      ],
+      "proof": {
+        "in_book": false,
+        "method": "本库补写：叠加原理给出「是解」，线性无关保证「常数可唯一确定」",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{由叠加原理，} C_1y_1+C_2y_2 \\text{ 是方程的解}",
+            "by": [
+              "cor-6.1"
+            ],
+            "note": "齐次方程的解对线性组合封闭"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{给定任意初值 } y(x_0),y'(x_0)\\text{，方程组 } \\begin{cases}C_1y_1(x_0)+C_2y_2(x_0)=y(x_0)\\\\C_1y_1'(x_0)+C_2y_2'(x_0)=y'(x_0)\\end{cases}\\ \\text{的系数行列式不为零}",
+            "by": [
+              "#1",
+              "def-6.5"
+            ],
+            "note": "$y_1,y_2$ 线性无关使朗斯基行列式不为零，故 $C_1,C_2$ 唯一可解"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{故 } C_1y_1+C_2y_2 \\text{ 取遍方程的所有解}",
+            "by": [
+              "#1",
+              "#2"
+            ],
+            "note": "任意解由初值唯一确定，且已可表示为此形式"
+          }
+        ]
+      }
+    },
+    {
+      "id": "def-6.7",
+      "type": "definition",
+      "number": "定义 6.7",
+      "name": "基本解组",
+      "name_en": "fundamental system of solutions",
+      "aliases": [
+        "基本解组",
+        "基本解系",
+        "fundamental set of solutions"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.4.1",
+      "section_title": "二阶线性齐次微分方程解的结构",
+      "statement": "\\text{设 } y_1,\\dots,y_n \\text{ 是 } n \\text{ 阶线性齐次方程 } y^{(n)}+p_1y^{(n-1)}+\\cdots+p_ny=0 \\text{ 的 } n \\text{ 个线性无关的解，}\\\\\\text{则称 } y_1,\\dots,y_n \\text{ 为该方程的一个基本解组}.",
+      "symbols": [
+        {
+          "latex": "n",
+          "mean": "方程的阶数，也是基本解组中解的个数"
+        },
+        {
+          "latex": "\\text{线性无关}",
+          "mean": "基本解组的核心条件"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-6.6",
+          "kind": "definition",
+          "note": "基本解组是齐次线性方程的解组"
+        },
+        {
+          "ref": "def-6.5",
+          "kind": "definition",
+          "note": "基本解组要求 n 个解线性无关"
+        }
+      ],
+      "used_by": [
+        "thm-6.5"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{定义条款：线性无关的 } n \\text{ 个解构成基本解组}",
+            "by": [
+              "def-6.5",
+              "def-6.6"
+            ],
+            "note": "解的个数恰等于方程的阶数"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{基本解组的线性组合 } C_1y_1+\\cdots+C_ny_n \\text{ 给出通解}",
+            "by": [
+              "#1"
+            ],
+            "note": "见定理 6.2 与定理 6.5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thm-6.3",
+      "type": "theorem",
+      "number": "定理 6.3",
+      "name": "刘维尔（Liouville）公式",
+      "name_en": "Liouville's formula (second solution from a known one)",
+      "aliases": [
+        "刘维尔公式",
+        "Liouville 公式",
+        "已知一个特解求另一个特解",
+        "Liouville formula",
+        "reduction of order"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.4.1",
+      "section_title": "二阶线性齐次微分方程解的结构",
+      "statement": "\\text{设 } y_1(x) \\text{ 是方程 } y''+p(x)y'+q(x)y=0 \\text{ 的非零解，则}\\\\y_2(x)=y_1(x)\\int\\dfrac{1}{y_1^2(x)}e^{-\\int p(x)\\,dx}\\,dx\\\\\\text{是方程的与 } y_1(x) \\text{ 线性无关的解}.",
+      "symbols": [
+        {
+          "latex": "y_1",
+          "mean": "方程的一个非零解"
+        },
+        {
+          "latex": "y_2=y_1\\int\\cdots",
+          "mean": "由已知解构造的第二个线性无关解"
+        },
+        {
+          "latex": "c'(x)",
+          "mean": "常数变易法中待定函数的导数"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "thm-3.3",
+          "kind": "proof",
+          "note": "常数变易法中乘积求导"
+        },
+        {
+          "ref": "def-5.2",
+          "kind": "proof",
+          "note": "积分求出 c(x)"
+        },
+        {
+          "ref": "prop-6.1",
+          "kind": "proof",
+          "note": "关于 c' 的可分离变量方程"
+        },
+        {
+          "ref": "def-6.6",
+          "kind": "definition",
+          "note": "刘维尔公式针对二阶线性齐次方程"
+        },
+        {
+          "ref": "def-6.5",
+          "kind": "proof",
+          "note": "证明 y2 与 y1 线性无关"
+        }
+      ],
+      "used_by": [
+        "prop-6.10"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "常数变易 y₂=c(x)y₁，代入方程降阶为关于 c' 的可分离变量方程",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{设 } y_2=c(x)y_1(x) \\text{ 是方程的解，}\\text{则 } y_2'=c'y_1+cy_1',\\ y_2''=c''y_1+2c'y_1'+cy_1''",
+            "by": [
+              "thm-3.3"
+            ],
+            "note": "乘积求导公式"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{代入方程并利用 } y_1''+py_1'+qy_1=0,\\ \\text{得 } y_1c''+(2y_1'+py_1)c'=0",
+            "by": [
+              "#1",
+              "def-6.6"
+            ],
+            "note": "含 $c$ 的项恰好由 $y_1$ 是解而抵消"
+          },
+          {
+            "id": "3",
+            "claim": "\\dfrac{c''}{c'}=-\\left(\\dfrac{2y_1'}{y_1}+p\\right)",
+            "by": [
+              "#2"
+            ],
+            "note": "这是关于 $c'$ 的可分离变量方程"
+          },
+          {
+            "id": "4",
+            "claim": "c'=C\\dfrac{1}{y_1^2}e^{-\\int p(x)\\,dx}\\ \\Longrightarrow\\ c(x)=\\int\\dfrac{1}{y_1^2}e^{-\\int p\\,dx}\\,dx",
+            "by": [
+              "#3",
+              "prop-6.1",
+              "def-5.2"
+            ],
+            "note": "积分一次；取 $C=1$ 即得特解"
+          },
+          {
+            "id": "5",
+            "claim": "y_2=y_1\\cdot c(x) \\text{ 与 } y_1 \\text{ 线性无关}",
+            "by": [
+              "#4",
+              "def-6.5"
+            ],
+            "note": "$c'(x)\\not\\equiv 0$，故 $c$ 不是常数，$y_2$ 不是 $y_1$ 的常数倍"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thm-6.4",
+      "type": "theorem",
+      "number": "定理 6.4",
+      "name": "二阶线性非齐次方程解的结构",
+      "name_en": "structure of solutions of a second-order linear nonhomogeneous ODE",
+      "aliases": [
+        "二阶线性非齐次方程解的结构",
+        "非齐次方程通解=特解+齐次通解"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.4.2",
+      "section_title": "二阶线性非齐次方程解的结构",
+      "statement": "\\text{设 } y^*(x) \\text{ 是 } y''+p(x)y'+q(x)y=f(x) \\text{ 的一个特解，}y_1,y_2 \\text{ 是对应齐次方程的基本解组，}\\\\\\text{则非齐次方程的通解为}\\\\y=y^*(x)+C_1y_1(x)+C_2y_2(x),\\\\\\text{它给出了方程的全部解}.",
+      "symbols": [
+        {
+          "latex": "y^*",
+          "mean": "非齐次方程的一个特解"
+        },
+        {
+          "latex": "C_1y_1+C_2y_2",
+          "mean": "对应齐次方程的通解"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "thm-6.1",
+          "kind": "proof",
+          "note": "叠加原理证明特解加齐次通解仍是解"
+        },
+        {
+          "ref": "cor-6.1",
+          "kind": "proof",
+          "note": "齐次方程解的线性组合"
+        },
+        {
+          "ref": "thm-6.2",
+          "kind": "proof",
+          "note": "任一解与特解之差用齐次通解表示"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "叠加原理证明「是解」，作差证明「全部解」",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{由叠加原理，} y^*+C_1y_1+C_2y_2 \\text{ 是非齐次方程的解}",
+            "by": [
+              "thm-6.1",
+              "cor-6.1"
+            ],
+            "note": "$y^*$ 对应 $f$，$C_1y_1+C_2y_2$ 对应零，叠加后仍对应 $f$"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{设 } \\bar y \\text{ 是非齐次方程任一解，则 } \\bar y-y^* \\text{ 是对应齐次方程的解}",
+            "by": [
+              "thm-6.1"
+            ],
+            "note": "方程左边减去右边得 $f-f=0$"
+          },
+          {
+            "id": "3",
+            "claim": "\\bar y-y^*=C_1y_1+C_2y_2",
+            "by": [
+              "#2",
+              "thm-6.2"
+            ],
+            "note": "由齐次方程通解结构定理"
+          },
+          {
+            "id": "4",
+            "claim": "\\bar y=y^*+C_1y_1+C_2y_2",
+            "by": [
+              "#3"
+            ],
+            "note": "故通解形式给出全部解"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thm-6.5",
+      "type": "theorem",
+      "number": "定理 6.5",
+      "name": "n 阶线性齐次方程解的结构",
+      "name_en": "structure of solutions of an n-th order linear homogeneous ODE",
+      "aliases": [
+        "n 阶线性齐次方程解的结构",
+        "n 阶齐次方程通解"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.4.2",
+      "section_title": "二阶线性非齐次方程解的结构",
+      "statement": "\\text{若 } y_1,y_2,\\dots,y_n \\text{ 是 } n \\text{ 阶线性齐次方程 } y^{(n)}+p_1y^{(n-1)}+\\cdots+p_ny=0 \\text{ 的线性无关的解，}\\\\\\text{则通解 } y=C_1y_1+C_2y_2+\\cdots+C_ny_n\\ \\text{给出了此方程的所有解}.",
+      "symbols": [
+        {
+          "latex": "y_1,\\dots,y_n",
+          "mean": "$n$ 个线性无关的解——基本解组"
+        },
+        {
+          "latex": "C_1,\\dots,C_n",
+          "mean": "$n$ 个相互独立的任意常数"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "cor-6.1",
+          "kind": "proof",
+          "note": "n 个解的线性组合仍为解"
+        },
+        {
+          "ref": "def-6.5",
+          "kind": "definition",
+          "note": "线性无关的条件"
+        },
+        {
+          "ref": "def-6.7",
+          "kind": "definition",
+          "note": "基本解组的概念"
+        }
+      ],
+      "used_by": [
+        "thm-6.6",
+        "prop-6.11"
+      ],
+      "proof": {
+        "in_book": false,
+        "method": "本库补写：与定理 6.2 完全平行，把线性组合推广到 n 个解",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{由叠加原理，} C_1y_1+\\cdots+C_ny_n \\text{ 是齐次方程的解}",
+            "by": [
+              "cor-6.1",
+              "def-6.7"
+            ],
+            "note": "叠加原理可多次使用"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{线性无关保证任意 } n \\text{ 个初值条件能唯一确定 } C_1,\\dots,C_n",
+            "by": [
+              "#1",
+              "def-6.5"
+            ],
+            "note": "与二阶情形同理，由线性无关性得系数行列式非零"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{故该线性组合给出全部解}",
+            "by": [
+              "#1",
+              "#2"
+            ],
+            "note": "见定理 6.2 的说明"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thm-6.6",
+      "type": "theorem",
+      "number": "定理 6.6",
+      "name": "n 阶线性非齐次方程解的结构",
+      "name_en": "structure of solutions of an n-th order linear nonhomogeneous ODE",
+      "aliases": [
+        "n 阶线性非齐次方程解的结构",
+        "n 阶非齐次方程通解"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.4.2",
+      "section_title": "二阶线性非齐次方程解的结构",
+      "statement": "\\text{若 } y^*(x) \\text{ 是 } n \\text{ 阶线性非齐次方程的特解，}y_1,\\dots,y_n \\text{ 是对应齐次方程的基本解组，}\\\\\\text{则 } y=y^*(x)+C_1y_1(x)+\\cdots+C_ny_n(x) \\text{ 给出了此非齐次方程的所有解}.",
+      "symbols": [
+        {
+          "latex": "y^*",
+          "mean": "非齐次方程的一个特解"
+        },
+        {
+          "latex": "C_1y_1+\\cdots+C_ny_n",
+          "mean": "对应齐次方程的通解"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "thm-6.1",
+          "kind": "proof",
+          "note": "特解加齐次通解仍是非齐次解"
+        },
+        {
+          "ref": "thm-6.5",
+          "kind": "proof",
+          "note": "用 n 阶齐次通解结构"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": false,
+        "method": "本库补写：与定理 6.4 平行，作差后用定理 6.5",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "y^*+C_1y_1+\\cdots+C_ny_n \\text{ 是非齐次方程的解}",
+            "by": [
+              "thm-6.1",
+              "thm-6.5"
+            ],
+            "note": "特解加齐次通解"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{任一解与 } y^* \\text{ 之差是对应齐次方程的解}",
+            "by": [
+              "#1",
+              "thm-6.1"
+            ],
+            "note": "非齐次项相减为零"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{由定理 6.5，该差是 } C_1y_1+\\cdots+C_ny_n",
+            "by": [
+              "#2",
+              "thm-6.5"
+            ],
+            "note": "完成证明"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-6.10",
+      "type": "proposition",
+      "number": "命题 6.10",
+      "name": "二阶常系数线性齐次方程的通解（特征根法）",
+      "name_en": "second-order constant-coefficient linear homogeneous ODE",
+      "aliases": [
+        "特征方程",
+        "特征根",
+        "常系数齐次方程",
+        "二阶常系数齐次微分方程",
+        "characteristic equation",
+        "constant-coefficient linear ODE"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.5.1",
+      "section_title": "常系数线性齐次方程",
+      "statement": "\\text{对于 } y''+py'+qy=0\\ (p,q \\text{ 为实常数})，\\text{令 } y=e^{rx}\\ \\text{得特征方程 } r^2+pr+q=0.\\\\\\text{设特征根为 } r_1,r_2,\\ \\text{则通解为}\\\\(1)\\ r_1\\ne r_2\\ \\text{为实根：}\\ y=C_1e^{r_1x}+C_2e^{r_2x};\\\\(2)\\ r_1=r_2=r:\\ y=(C_1+C_2x)e^{rx};\\\\(3)\\ r=\\alpha\\pm i\\beta:\\ y=e^{\\alpha x}(C_1\\cos\\beta x+C_2\\sin\\beta x).",
+      "symbols": [
+        {
+          "latex": "r_1,r_2",
+          "mean": "特征方程 $r^2+pr+q=0$ 的根"
+        },
+        {
+          "latex": "\\alpha\\pm i\\beta",
+          "mean": "共轭复根，$\\alpha,\\beta$ 为实数，$\\beta\\ne 0$"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-3.1",
+          "kind": "proof",
+          "note": "代入 y=e^(rx) 求导得特征方程"
+        },
+        {
+          "ref": "cor-6.1",
+          "kind": "proof",
+          "note": "复根情形取实部与虚部"
+        },
+        {
+          "ref": "thm-6.2",
+          "kind": "proof",
+          "note": "基本解组给出通解"
+        },
+        {
+          "ref": "thm-6.3",
+          "kind": "proof",
+          "note": "重根情形的第二个解由刘维尔公式得到"
+        }
+      ],
+      "used_by": [
+        "prop-6.11",
+        "prop-6.12"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "代入 y=e^(rx) 得特征方程，按判别式分三种情形写出基本解组",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{令 } y=e^{rx},\\ \\text{代入} \\text{得 } (r^2+pr+q)e^{rx}=0,\\ \\text{即 } r^2+pr+q=0",
+            "by": [
+              "def-3.1"
+            ],
+            "note": "$e^{rx}$ 的各阶导数都是自身的倍数"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{相异实根 } r_1\\ne r_2:\\ e^{r_1x},e^{r_2x} \\text{ 是线性无关解，}\\text{故通解 } y=C_1e^{r_1x}+C_2e^{r_2x}",
+            "by": [
+              "#1",
+              "thm-6.2"
+            ],
+            "note": "两个解线性无关，构成基本解组"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{重根 } r:\\ e^{rx} \\text{ 之外，由刘维尔公式得 } xe^{rx}",
+            "by": [
+              "#1",
+              "thm-6.3"
+            ],
+            "note": "$p=-2r$，代入刘维尔公式积分得 $\\int x^{-2}e^{2rx}dx$ 型，化简为 $xe^{rx}$"
+          },
+          {
+            "id": "4",
+            "claim": "\\text{共轭复根 } \\alpha\\pm i\\beta:\\ \\text{由欧拉公式得 } e^{\\alpha x}\\cos\\beta x,\\ e^{\\alpha x}\\sin\\beta x \\text{ 为实的基本解组}",
+            "by": [
+              "#1",
+              "cor-6.1",
+              "thm-6.2"
+            ],
+            "note": "复指数解的实部与虚部给出实解，两实解线性无关"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-6.11",
+      "type": "proposition",
+      "number": "命题 6.11",
+      "name": "n 阶常系数线性齐次方程的基本解组",
+      "name_en": "fundamental system for n-th order constant-coefficient homogeneous ODE",
+      "aliases": [
+        "n 阶常系数齐次方程",
+        "特征根与基本解组",
+        "常系数线性齐次方程基本解组"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.5.1",
+      "section_title": "常系数线性齐次方程",
+      "statement": "\\text{对于 } y^{(n)}+p_1y^{(n-1)}+\\cdots+p_ny=0\\ (p_i \\text{ 为实常数})，\\text{特征方程 } r^n+p_1r^{n-1}+\\cdots+p_n=0 \\text{ 的根决定基本解组：}\\\\\\text{单实根 } r\\to e^{rx};\\quad k \\text{ 重实根 } r\\to e^{rx},xe^{rx},\\dots,x^{k-1}e^{rx};\\\\\\text{单重共轭复根 } \\alpha\\pm i\\beta\\to e^{\\alpha x}\\cos\\beta x,\\ e^{\\alpha x}\\sin\\beta x;\\\\k \\text{ 重共轭复根 } \\alpha\\pm i\\beta\\to e^{\\alpha x}x^j\\cos\\beta x,\\ e^{\\alpha x}x^j\\sin\\beta x\\ (j=0,1,\\dots,k-1).",
+      "symbols": [
+        {
+          "latex": "k",
+          "mean": "特征根的重数；对应写出 $k$ 个（或 $2k$ 个）解"
+        },
+        {
+          "latex": "\\alpha\\pm i\\beta",
+          "mean": "共轭复根，$\\alpha,\\beta$ 为实数，$\\beta\\ne 0$"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "cor-6.1",
+          "kind": "proof",
+          "note": "共轭复根对应的实解由叠加原理得到"
+        },
+        {
+          "ref": "def-6.5",
+          "kind": "definition",
+          "note": "基本解组中的解线性无关"
+        },
+        {
+          "ref": "thm-6.5",
+          "kind": "proof",
+          "note": "由 n 阶齐次通解结构定理得通解"
+        },
+        {
+          "ref": "prop-6.10",
+          "kind": "proof",
+          "note": "二阶情形的推广"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "按特征根的类型与重数写出基本解组，再由定理 6.5 得通解",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{特征方程有 } n \\text{ 个根（计重数），每个根按类型贡献相应个数的解}",
+            "by": [
+              "prop-6.10"
+            ],
+            "note": "二阶情形的推广"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{重实根 } r\\ \\text{对应 } e^{rx},xe^{rx},\\dots,x^{k-1}e^{rx},\\text{它们线性无关}",
+            "by": [
+              "#1",
+              "def-6.5"
+            ],
+            "note": "$k$ 重根给出 $k$ 个函数，构成该根对应的解组"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{共轭复根 } \\alpha\\pm i\\beta\\ \\text{对应实解 } e^{\\alpha x}x^j\\cos\\beta x,\\ e^{\\alpha x}x^j\\sin\\beta x",
+            "by": [
+              "#1",
+              "cor-6.1"
+            ],
+            "note": "用欧拉公式把复指数解拆成实部与虚部"
+          },
+          {
+            "id": "4",
+            "claim": "\\text{以上共得 } n \\text{ 个线性无关解，由定理 6.5 构成通解}",
+            "by": [
+              "#2",
+              "#3",
+              "thm-6.5"
+            ],
+            "note": "解的个数等于阶数"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-6.12",
+      "type": "proposition",
+      "number": "命题 6.12",
+      "name": "待定系数法（非齐次项为多项式乘指数）",
+      "name_en": "method of undetermined coefficients: polynomial times exponential",
+      "aliases": [
+        "待定系数法",
+        "多项式乘指数型",
+        "P_m(x)e^{λx} 型"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.5.2",
+      "section_title": "常系数线性非齐次方程",
+      "statement": "\\text{对于 } y''+py'+qy=f(x),\\ f(x)=P_m(x)e^{\\lambda x}\\ \\text{（}P_m \\text{ 为 } m \\text{ 次多项式），可设特解}\\\\y^*=x^k Q_m(x)e^{\\lambda x},\\\\\\text{其中 } k \\text{ 是 } \\lambda \\text{ 作为特征方程 } r^2+pr+q=0 \\text{ 的根的重数}\\text{（不是根时 } k=0\\text{），}\\\\Q_m(x)=B_0x^m+\\cdots+B_m \\text{ 为 } m \\text{ 次待定多项式}.",
+      "symbols": [
+        {
+          "latex": "\\lambda",
+          "mean": "非齐次项中指数因子的指数"
+        },
+        {
+          "latex": "k",
+          "mean": "$\\lambda$ 作为特征根的重数（$0,1,2$）"
+        },
+        {
+          "latex": "Q_m(x)",
+          "mean": "与 $P_m$ 同次的待定多项式"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-6.6",
+          "kind": "definition",
+          "note": "待定系数法针对常系数线性非齐次方程"
+        },
+        {
+          "ref": "prop-6.10",
+          "kind": "proof",
+          "note": "k 由 λ 作为特征根的重数决定"
+        }
+      ],
+      "used_by": [
+        "prop-6.13"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "代入特解形式，比较 e^(λx)·多项式 的系数定出待定系数",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{设 } y^*=x^kQ_m(x)e^{\\lambda x},\\ \\text{求导后代回原方程}",
+            "by": [
+              "prop-6.10",
+              "def-6.6"
+            ],
+            "note": "$k$ 取特征根重数，可处理共振情形"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{约去 } e^{\\lambda x}\\ \\text{后得到关于 } Q_m \\text{ 的恒等式}",
+            "by": [
+              "#1"
+            ],
+            "note": "其两端都是不超过 $m$ 次的多项式"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{比较同次幂系数，得 } m+1 \\text{ 个线性方程，解出 } B_0,\\dots,B_m",
+            "by": [
+              "#2"
+            ],
+            "note": "待定系数法得证；$\\lambda$ 不是特征根时 $k=0$，是单根时 $k=1$，二重根时 $k=2$"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-6.13",
+      "type": "proposition",
+      "number": "命题 6.13",
+      "name": "待定系数法（非齐次项为指数乘三角函数）",
+      "name_en": "method of undetermined coefficients: exponential times trigonometric",
+      "aliases": [
+        "指数乘三角函数型",
+        "e^{αx}(Pcosβx+Qsinβx) 型",
+        "待定系数法（三角型）"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.5.2",
+      "section_title": "常系数线性非齐次方程",
+      "statement": "\\text{对于 } y''+py'+qy=f(x),\\ f(x)=e^{\\alpha x}\\left[P(x)\\cos\\beta x+Q(x)\\sin\\beta x\\right]\\ \\text{（}P,Q \\text{ 为实多项式，最高次数为 } m\\text{），可设特解}\\\\y^*=x^k e^{\\alpha x}\\left[A(x)\\cos\\beta x+B(x)\\sin\\beta x\\right],\\\\\\text{其中 } k \\text{ 是 } \\alpha+i\\beta \\text{ 作为特征方程 } r^2+pr+q=0 \\text{ 的根的重数；}\\\\A(x),B(x) \\text{ 为 } m \\text{ 次待定多项式}.",
+      "symbols": [
+        {
+          "latex": "\\alpha,\\ \\beta",
+          "mean": "非齐次项中指数与三角函数的频率参数"
+        },
+        {
+          "latex": "\\alpha+i\\beta",
+          "mean": "与特征根比较；是根时取重数为 $k$"
+        },
+        {
+          "latex": "A(x),B(x)",
+          "mean": "两个 $m$ 次待定多项式"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "thm-6.1",
+          "kind": "proof",
+          "note": "分项求特解后用叠加原理"
+        },
+        {
+          "ref": "cor-6.1",
+          "kind": "proof",
+          "note": "取实部虚部的线性组合得实解"
+        },
+        {
+          "ref": "prop-6.12",
+          "kind": "proof",
+          "note": "把三角型化为指数乘多项式型"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "用欧拉公式把三角函数化为复指数，化为指数乘多项式型处理",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "e^{i\\beta x}=\\cos\\beta x+i\\sin\\beta x,\\ e^{-i\\beta x}=\\cos\\beta x-i\\sin\\beta x",
+            "by": [],
+            "note": "欧拉公式把三角项化为复指数"
+          },
+          {
+            "id": "2",
+            "claim": "f(x) \\text{ 可分解为两个共轭的复函数之和，分别属于指数乘多项式型}",
+            "by": [
+              "#1",
+              "prop-6.12"
+            ],
+            "note": "$P\\cos\\beta x+Q\\sin\\beta x$ 改写为 $\\tfrac12[(P-iQ)e^{i\\beta x}+(P+iQ)e^{-i\\beta x}]$"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{求出复特解后取其实部与虚部的线性组合，得实特解形式}",
+            "by": [
+              "#2",
+              "thm-6.1",
+              "cor-6.1"
+            ],
+            "note": "实解与复特解的虚部对应"
+          },
+          {
+            "id": "4",
+            "claim": "y^*=x^k e^{\\alpha x}\\left[A(x)\\cos\\beta x+B(x)\\sin\\beta x\\right]",
+            "by": [
+              "#3"
+            ],
+            "note": "$k$ 为 $\\alpha+i\\beta$ 作为特征根的重数"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-6.14",
+      "type": "proposition",
+      "number": "命题 6.14",
+      "name": "欧拉方程的解法",
+      "name_en": "Euler (Cauchy-Euler) equation",
+      "aliases": [
+        "欧拉方程",
+        "Euler 方程",
+        "Cauchy-Euler 方程",
+        "变系数线性方程化常系数"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.5.3",
+      "section_title": "欧拉方程",
+      "statement": "\\text{形如 } x^2y''+pxy'+qy=0\\ (p,q \\text{ 为实常数}) \\text{ 的方程称为欧拉方程}.\\\\\\text{令 } x=e^t\\ (x>0),\\ \\text{记 } D=\\dfrac{d}{dt},\\ \\text{则}\\\\xy'=Dy,\\qquad x^2y''=D(D-1)y,\\\\\\text{方程化为常系数线性方程 } \\left[D(D-1)+pD+q\\right]y=0.\\\\\\text{一般地 } x^ky^{(k)}=D(D-1)\\cdots(D-k+1)y;\\ \\text{求出 } t \\text{ 的解后用 } t=\\ln|x| \\text{ 回代}.",
+      "symbols": [
+        {
+          "latex": "D=\\dfrac{d}{dt}",
+          "mean": "对 $t$ 求导的算子"
+        },
+        {
+          "latex": "x=e^t",
+          "mean": "把变系数方程化为常系数方程的代换；$t=\\ln x$"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "thm-3.3",
+          "kind": "proof",
+          "note": "二阶导数的计算"
+        },
+        {
+          "ref": "thm-3.4",
+          "kind": "proof",
+          "note": "代换 x=e^t 用链式法则"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "作代换 x=e^t，用链式法则把欧拉方程化为常系数线性方程",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "x=e^t\\ \\Rightarrow\\ \\dfrac{dx}{dt}=x,\\ \\dfrac{dy}{dx}=\\dfrac{1}{x}\\dfrac{dy}{dt}",
+            "by": [
+              "thm-3.4"
+            ],
+            "note": "链式法则"
+          },
+          {
+            "id": "2",
+            "claim": "xy'=Dy",
+            "by": [
+              "#1"
+            ],
+            "note": "$y'=dy/dx=(1/x)Dy$"
+          },
+          {
+            "id": "3",
+            "claim": "x^2y''=D(D-1)y",
+            "by": [
+              "#1",
+              "#2",
+              "thm-3.3"
+            ],
+            "note": "再对 $x$ 求导一次并整理"
+          },
+          {
+            "id": "4",
+            "claim": "\\text{代入得 } [D(D-1)+pD+q]y=0,\\ \\text{这是常系数线性方程}",
+            "by": [
+              "#2",
+              "#3"
+            ],
+            "note": "用特征根法求出 $y(t)$，再以 $t=\\ln|x|$ 回代"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-6.15",
+      "type": "proposition",
+      "number": "命题 6.15",
+      "name": "欧拉法（欧拉格式）",
+      "name_en": "Euler method",
+      "aliases": [
+        "欧拉法",
+        "欧拉格式",
+        "欧拉折线法",
+        "Euler method",
+        "Euler's method"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.6",
+      "section_title": "微分方程的数值解",
+      "statement": "\\text{对初值问题 } y'=f(x,y),\\ y(x_0)=y_0,\\ \\text{取步长 } h,\\ x_k=x_0+kh,\\ \\text{欧拉格式为}\\\\y_{k+1}=y_k+hf(x_k,y_k),\\quad k=0,1,2,\\dots\\\\\\text{它以差商 } \\dfrac{y_{k+1}-y_k}{x_{k+1}-x_k} \\text{ 近似导数 } y'(x_k).",
+      "symbols": [
+        {
+          "latex": "h",
+          "mean": "步长 $x_{k+1}-x_k$"
+        },
+        {
+          "latex": "y_k",
+          "mean": "$y(x_k)$ 的近似值"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-3.1",
+          "kind": "proof",
+          "note": "用差商近似导数"
+        }
+      ],
+      "used_by": [
+        "prop-6.16"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "用差商代替微商，或由泰勒展开截断得欧拉格式",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\dfrac{y(x_{k+1})-y(x_k)}{h}\\approx y'(x_k)=f(x_k,y_k)",
+            "by": [
+              "def-3.1"
+            ],
+            "note": "向前差商近似导数"
+          },
+          {
+            "id": "2",
+            "claim": "y_{k+1}=y_k+hf(x_k,y_k)",
+            "by": [
+              "#1"
+            ],
+            "note": "得欧拉格式；几何上是以折线逼近积分曲线"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{局部截断误差 } y(x_{k+1})-y_{k+1}=O(h^2)",
+            "by": [
+              "#2"
+            ],
+            "note": "泰勒展开：$y(x+h)=y+h y'+O(h^2)$"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-6.16",
+      "type": "proposition",
+      "number": "命题 6.16",
+      "name": "改进欧拉法（预测－校正）",
+      "name_en": "improved Euler method (predictor-corrector)",
+      "aliases": [
+        "改进欧拉法",
+        "预测-校正法",
+        "梯形格式",
+        "improved Euler method"
+      ],
+      "origin": "source",
+      "chapter": 6,
+      "chapter_title": "微分方程",
+      "section": "6.6",
+      "section_title": "微分方程的数值解",
+      "statement": "\\text{改进欧拉法（预测－校正）：}\\\\\\bar y_{k+1}=y_k+hf(x_k,y_k),\\\\y_{k+1}=y_k+\\dfrac{h}{2}\\left[f(x_k,y_k)+f(x_{k+1},\\bar y_{k+1})\\right],\\\\k=0,1,2,\\dots;\\quad \\text{局部截断误差为 } O(h^3).",
+      "symbols": [
+        {
+          "latex": "\\bar y_{k+1}",
+          "mean": "预测值（用欧拉格式得到）"
+        },
+        {
+          "latex": "y_{k+1}",
+          "mean": "校正值（用梯形公式得到）"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "prop-6.15",
+          "kind": "proof",
+          "note": "预测步用欧拉格式"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "在梯形公式中用欧拉预测值代替未知的 y_{k+1}，得到预测－校正公式",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "y_{k+1}=y_k+\\dfrac{h}{2}\\left[f(x_k,y_k)+f(x_{k+1},y_{k+1})\\right]",
+            "by": [],
+            "note": "梯形公式：在两端点取等差数列，取平均斜率"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{右端含未知的 } y_{k+1},\\ \\text{先用欧拉格式预测：}\\bar y_{k+1}=y_k+hf(x_k,y_k)",
+            "by": [
+              "#1",
+              "prop-6.15"
+            ],
+            "note": "用预测值替代梯形公式中的 $y_{k+1}$"
+          },
+          {
+            "id": "3",
+            "claim": "y_{k+1}=y_k+\\dfrac{h}{2}\\left[f(x_k,y_k)+f(x_{k+1},\\bar y_{k+1})\\right]",
+            "by": [
+              "#2"
+            ],
+            "note": "这是改进欧拉公式；其局部误差阶高于欧拉法"
+          }
+        ]
+      }
     }
   ],
   "graph": {
@@ -15417,6 +17830,12 @@
         "target": "def-5.1",
         "kind": "definition",
         "label": "定积分以函数为被积对象"
+      },
+      {
+        "source": "def-1.4",
+        "target": "def-6.5",
+        "kind": "definition",
+        "label": "线性相关性是函数之间的关系"
       },
       {
         "source": "def-1.5",
@@ -16721,6 +19140,30 @@
         "label": "结论用导数表述"
       },
       {
+        "source": "def-3.1",
+        "target": "def-6.1",
+        "kind": "definition",
+        "label": "微分方程以导数为基本对象"
+      },
+      {
+        "source": "def-3.1",
+        "target": "prop-6.8",
+        "kind": "proof",
+        "label": "令 y'=p(x) 用导数记号"
+      },
+      {
+        "source": "def-3.1",
+        "target": "prop-6.10",
+        "kind": "proof",
+        "label": "代入 y=e^(rx) 求导得特征方程"
+      },
+      {
+        "source": "def-3.1",
+        "target": "prop-6.15",
+        "kind": "proof",
+        "label": "用差商近似导数"
+      },
+      {
         "source": "def-3.2",
         "target": "cor-3.1",
         "kind": "definition",
@@ -16889,6 +19332,36 @@
         "label": "乘积求导公式"
       },
       {
+        "source": "thm-3.3",
+        "target": "prop-6.2",
+        "kind": "proof",
+        "label": "y=xu 求导用乘积求导法则"
+      },
+      {
+        "source": "thm-3.3",
+        "target": "prop-6.5",
+        "kind": "proof",
+        "label": "常数变易法中乘积求导"
+      },
+      {
+        "source": "thm-3.3",
+        "target": "thm-6.1",
+        "kind": "proof",
+        "label": "线性性来自求导运算的线性性"
+      },
+      {
+        "source": "thm-3.3",
+        "target": "thm-6.3",
+        "kind": "proof",
+        "label": "常数变易法中乘积求导"
+      },
+      {
+        "source": "thm-3.3",
+        "target": "prop-6.14",
+        "kind": "proof",
+        "label": "二阶导数的计算"
+      },
+      {
         "source": "thm-3.4",
         "target": "thm-3.5",
         "kind": "proof",
@@ -16917,6 +19390,36 @@
         "target": "thm-5.18",
         "kind": "proof",
         "label": "F[φ(t)] 的求导用链式法则"
+      },
+      {
+        "source": "thm-3.4",
+        "target": "prop-6.3",
+        "kind": "proof",
+        "label": "u=ax+by+c 用链式法则求导"
+      },
+      {
+        "source": "thm-3.4",
+        "target": "prop-6.5",
+        "kind": "proof",
+        "label": "复合函数求导"
+      },
+      {
+        "source": "thm-3.4",
+        "target": "prop-6.6",
+        "kind": "proof",
+        "label": "令 z=y^(1-α) 时用链式法则"
+      },
+      {
+        "source": "thm-3.4",
+        "target": "prop-6.9",
+        "kind": "proof",
+        "label": "y''=p dp/dy 用链式法则"
+      },
+      {
+        "source": "thm-3.4",
+        "target": "prop-6.14",
+        "kind": "proof",
+        "label": "代换 x=e^t 用链式法则"
       },
       {
         "source": "thm-3.5",
@@ -17381,6 +19884,36 @@
         "label": "分部积分通过原函数表述"
       },
       {
+        "source": "def-5.2",
+        "target": "prop-6.1",
+        "kind": "proof",
+        "label": "两边积分求原函数"
+      },
+      {
+        "source": "def-5.2",
+        "target": "prop-6.5",
+        "kind": "proof",
+        "label": "积分求出待定函数 C(x)"
+      },
+      {
+        "source": "def-5.2",
+        "target": "prop-6.7",
+        "kind": "proof",
+        "label": "逐次积分"
+      },
+      {
+        "source": "def-5.2",
+        "target": "prop-6.8",
+        "kind": "proof",
+        "label": "再积分一次得到 y"
+      },
+      {
+        "source": "def-5.2",
+        "target": "thm-6.3",
+        "kind": "proof",
+        "label": "积分求出 c(x)"
+      },
+      {
         "source": "thm-5.7",
         "target": "thm-5.10",
         "kind": "proof",
@@ -17619,6 +20152,276 @@
         "target": "prop-5.12",
         "kind": "proof",
         "label": "0 端的收敛性用无界函数 p-积分判据"
+      },
+      {
+        "source": "def-6.1",
+        "target": "def-6.2",
+        "kind": "definition",
+        "label": "解的概念建立在微分方程之上"
+      },
+      {
+        "source": "def-6.1",
+        "target": "def-6.3",
+        "kind": "definition",
+        "label": "初值问题以 n 阶微分方程为对象"
+      },
+      {
+        "source": "def-6.1",
+        "target": "prop-6.1",
+        "kind": "definition",
+        "label": "可分离变量方程是一阶微分方程"
+      },
+      {
+        "source": "def-6.1",
+        "target": "def-6.6",
+        "kind": "definition",
+        "label": "线性微分方程是微分方程的一类"
+      },
+      {
+        "source": "def-6.2",
+        "target": "def-6.3",
+        "kind": "definition",
+        "label": "定解条件用于确定特解"
+      },
+      {
+        "source": "def-6.2",
+        "target": "def-6.4",
+        "kind": "definition",
+        "label": "积分曲线是特解的图形"
+      },
+      {
+        "source": "def-6.2",
+        "target": "prop-6.1",
+        "kind": "definition",
+        "label": "通解与常数解的概念"
+      },
+      {
+        "source": "def-6.2",
+        "target": "prop-6.7",
+        "kind": "definition",
+        "label": "通解含 n 个任意常数"
+      },
+      {
+        "source": "prop-6.1",
+        "target": "prop-6.2",
+        "kind": "proof",
+        "label": "齐次方程化为可分离变量方程"
+      },
+      {
+        "source": "prop-6.1",
+        "target": "prop-6.3",
+        "kind": "proof",
+        "label": "化为可分离变量方程"
+      },
+      {
+        "source": "prop-6.1",
+        "target": "prop-6.5",
+        "kind": "proof",
+        "label": "齐次方程按可分离变量求解"
+      },
+      {
+        "source": "prop-6.1",
+        "target": "prop-6.9",
+        "kind": "proof",
+        "label": "由 dy/dx=p(y) 分离变量"
+      },
+      {
+        "source": "prop-6.1",
+        "target": "thm-6.3",
+        "kind": "proof",
+        "label": "关于 c' 的可分离变量方程"
+      },
+      {
+        "source": "prop-6.2",
+        "target": "prop-6.4",
+        "kind": "proof",
+        "label": "化为齐次方程后用 y=xu"
+      },
+      {
+        "source": "prop-6.3",
+        "target": "prop-6.4",
+        "kind": "proof",
+        "label": "系数成比例时化为可分离变量方程"
+      },
+      {
+        "source": "prop-6.5",
+        "target": "prop-6.6",
+        "kind": "proof",
+        "label": "化为一阶线性方程后按公式求解"
+      },
+      {
+        "source": "def-6.6",
+        "target": "thm-6.1",
+        "kind": "definition",
+        "label": "叠加原理针对线性微分方程"
+      },
+      {
+        "source": "def-6.6",
+        "target": "def-6.7",
+        "kind": "definition",
+        "label": "基本解组是齐次线性方程的解组"
+      },
+      {
+        "source": "def-6.6",
+        "target": "thm-6.3",
+        "kind": "definition",
+        "label": "刘维尔公式针对二阶线性齐次方程"
+      },
+      {
+        "source": "def-6.6",
+        "target": "prop-6.12",
+        "kind": "definition",
+        "label": "待定系数法针对常系数线性非齐次方程"
+      },
+      {
+        "source": "thm-6.1",
+        "target": "cor-6.1",
+        "kind": "proof",
+        "label": "取非齐次项为零即得推论"
+      },
+      {
+        "source": "thm-6.1",
+        "target": "thm-6.4",
+        "kind": "proof",
+        "label": "叠加原理证明特解加齐次通解仍是解"
+      },
+      {
+        "source": "thm-6.1",
+        "target": "thm-6.6",
+        "kind": "proof",
+        "label": "特解加齐次通解仍是非齐次解"
+      },
+      {
+        "source": "thm-6.1",
+        "target": "prop-6.13",
+        "kind": "proof",
+        "label": "分项求特解后用叠加原理"
+      },
+      {
+        "source": "cor-6.1",
+        "target": "thm-6.2",
+        "kind": "proof",
+        "label": "齐次方程解的线性组合仍是解"
+      },
+      {
+        "source": "cor-6.1",
+        "target": "thm-6.4",
+        "kind": "proof",
+        "label": "齐次方程解的线性组合"
+      },
+      {
+        "source": "cor-6.1",
+        "target": "thm-6.5",
+        "kind": "proof",
+        "label": "n 个解的线性组合仍为解"
+      },
+      {
+        "source": "cor-6.1",
+        "target": "prop-6.10",
+        "kind": "proof",
+        "label": "复根情形取实部与虚部"
+      },
+      {
+        "source": "cor-6.1",
+        "target": "prop-6.11",
+        "kind": "proof",
+        "label": "共轭复根对应的实解由叠加原理得到"
+      },
+      {
+        "source": "cor-6.1",
+        "target": "prop-6.13",
+        "kind": "proof",
+        "label": "取实部虚部的线性组合得实解"
+      },
+      {
+        "source": "def-6.5",
+        "target": "thm-6.2",
+        "kind": "definition",
+        "label": "定理条件需要两个线性无关的解"
+      },
+      {
+        "source": "def-6.5",
+        "target": "def-6.7",
+        "kind": "definition",
+        "label": "基本解组要求 n 个解线性无关"
+      },
+      {
+        "source": "def-6.5",
+        "target": "thm-6.3",
+        "kind": "proof",
+        "label": "证明 y2 与 y1 线性无关"
+      },
+      {
+        "source": "def-6.5",
+        "target": "thm-6.5",
+        "kind": "definition",
+        "label": "线性无关的条件"
+      },
+      {
+        "source": "def-6.5",
+        "target": "prop-6.11",
+        "kind": "definition",
+        "label": "基本解组中的解线性无关"
+      },
+      {
+        "source": "thm-6.2",
+        "target": "thm-6.4",
+        "kind": "proof",
+        "label": "任一解与特解之差用齐次通解表示"
+      },
+      {
+        "source": "thm-6.2",
+        "target": "prop-6.10",
+        "kind": "proof",
+        "label": "基本解组给出通解"
+      },
+      {
+        "source": "def-6.7",
+        "target": "thm-6.5",
+        "kind": "definition",
+        "label": "基本解组的概念"
+      },
+      {
+        "source": "thm-6.3",
+        "target": "prop-6.10",
+        "kind": "proof",
+        "label": "重根情形的第二个解由刘维尔公式得到"
+      },
+      {
+        "source": "thm-6.5",
+        "target": "thm-6.6",
+        "kind": "proof",
+        "label": "用 n 阶齐次通解结构"
+      },
+      {
+        "source": "thm-6.5",
+        "target": "prop-6.11",
+        "kind": "proof",
+        "label": "由 n 阶齐次通解结构定理得通解"
+      },
+      {
+        "source": "prop-6.10",
+        "target": "prop-6.11",
+        "kind": "proof",
+        "label": "二阶情形的推广"
+      },
+      {
+        "source": "prop-6.10",
+        "target": "prop-6.12",
+        "kind": "proof",
+        "label": "k 由 λ 作为特征根的重数决定"
+      },
+      {
+        "source": "prop-6.12",
+        "target": "prop-6.13",
+        "kind": "proof",
+        "label": "把三角型化为指数乘多项式型"
+      },
+      {
+        "source": "prop-6.15",
+        "target": "prop-6.16",
+        "kind": "proof",
+        "label": "预测步用欧拉格式"
       }
     ]
   }
