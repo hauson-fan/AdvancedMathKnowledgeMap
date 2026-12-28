@@ -3,7 +3,7 @@
     "schema_version": "2.2",
     "title": "大学数学 · 微积分（上册）定义/定理知识图谱",
     "scope": "第 1 章 函数、第 2 章 极限与连续、第 3 章 导数与微分、第 4 章 微分中值定理与导数的应用、第 5 章 积分、第 6 章 微分方程",
-    "item_count": 194,
+    "item_count": 196,
     "batches": [
       {
         "batch": 1,
@@ -941,7 +941,8 @@
         "thm-4.11",
         "thm-4.12",
         "thm-4.13",
-        "thm-5.1"
+        "thm-5.1",
+        "thm-5.21"
       ],
       "proof": {
         "in_book": true,
@@ -6185,7 +6186,8 @@
         "cor-2.11",
         "thm-4.2",
         "thm-4.5",
-        "thm-5.6"
+        "thm-5.6",
+        "thm-5.21"
       ],
       "proof": {
         "in_book": true,
@@ -6434,7 +6436,8 @@
       "used_by": [
         "thm-2.28",
         "cor-2.11",
-        "thm-5.6"
+        "thm-5.6",
+        "thm-5.21"
       ],
       "proof": {
         "in_book": true,
@@ -11497,6 +11500,8 @@
         "cor-5.2",
         "cor-5.3",
         "thm-5.5",
+        "prop-5.13",
+        "thm-5.21",
         "def-5.3",
         "thm-5.11",
         "thm-5.20",
@@ -11599,7 +11604,9 @@
           "note": "可积性由定积分定义给出"
         }
       ],
-      "used_by": [],
+      "used_by": [
+        "thm-5.21"
+      ],
       "proof": {
         "in_book": false,
         "method": "本库补写：说明三类条件分别排除了哪种「不可积」的来源",
@@ -11684,6 +11691,7 @@
       ],
       "used_by": [
         "cor-5.1",
+        "prop-5.13",
         "thm-5.19"
       ],
       "proof": {
@@ -11768,6 +11776,7 @@
         }
       ],
       "used_by": [
+        "thm-5.21",
         "def-5.3",
         "thm-5.8",
         "thm-5.9",
@@ -11857,7 +11866,8 @@
         }
       ],
       "used_by": [
-        "cor-5.1"
+        "cor-5.1",
+        "prop-5.13"
       ],
       "proof": {
         "in_book": false,
@@ -11940,6 +11950,7 @@
       "used_by": [
         "cor-5.2",
         "cor-5.3",
+        "prop-5.13",
         "thm-5.6"
       ],
       "proof": {
@@ -12175,7 +12186,9 @@
         }
       ],
       "used_by": [
-        "thm-5.6"
+        "prop-5.13",
+        "thm-5.6",
+        "thm-5.21"
       ],
       "proof": {
         "in_book": false,
@@ -12205,6 +12218,137 @@
               "#2"
             ],
             "note": "这是「可积函数类对乘法封闭」的标准论证"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-5.13",
+      "type": "proposition",
+      "number": "命题 5.13",
+      "name": "Cauchy-Schwarz 不等式（积分形式）",
+      "name_en": "Cauchy-Schwarz inequality (integral form)",
+      "aliases": [
+        "Cauchy-Schwarz 不等式",
+        "Cauchy–Schwarz 不等式",
+        "柯西-施瓦茨不等式",
+        "施瓦茨不等式",
+        "Schwarz 不等式",
+        "积分形式的施瓦茨不等式",
+        "Cauchy-Schwarz inequality",
+        "Schwarz inequality",
+        "integral Cauchy-Schwarz inequality"
+      ],
+      "origin": "source",
+      "chapter": 5,
+      "chapter_title": "积分",
+      "section": "5.2.1",
+      "section_title": "定积分的运算性质",
+      "statement": "\\text{设 } f,g\\in C[a,b],\\ \\text{则}\\\\\\left(\\int_a^b f(x)g(x)\\,dx\\right)^2\\le\\left(\\int_a^b f^2(x)\\,dx\\right)\\left(\\int_a^b g^2(x)\\,dx\\right).",
+      "symbols": [
+        {
+          "latex": "\\left(\\int_a^b fg\\right)^2",
+          "mean": "左端是乘积函数 $fg$ 的定积分的平方"
+        },
+        {
+          "latex": "\\int_a^b f^2,\\ \\int_a^b g^2",
+          "mean": "两个平方的定积分；条件 $f,g$ 连续保证它们存在"
+        },
+        {
+          "latex": "f=\\lambda g\\ \\text{或}\\ g=\\lambda f",
+          "mean": "等号成立条件（不计零函数情形）：$f,g$ 线性相关"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-5.1",
+          "kind": "definition",
+          "note": "不等式两边都是定积分"
+        },
+        {
+          "ref": "thm-5.2",
+          "kind": "proof",
+          "note": "线性性用于归一化与逐项积分"
+        },
+        {
+          "ref": "thm-5.4",
+          "kind": "proof",
+          "note": "非负连续函数积分为零则恒为零（反证）"
+        },
+        {
+          "ref": "cor-5.1",
+          "kind": "proof",
+          "note": "保序性用于逐项积分比较"
+        },
+        {
+          "ref": "thm-5.5",
+          "kind": "proof",
+          "note": "f·g 的可积性"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "先处理平方积分为零的平凡情形，再归一化后用 2ab≤a²+b² 与保序性",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "A=\\int_a^b f^2(x)\\,dx=0\\ \\Longrightarrow\\ f\\equiv 0",
+            "by": [
+              "thm-5.4"
+            ],
+            "note": "$f^2\\ge 0$ 连续；若存在 $x_0$ 使 $f(x_0)\\ne 0$，则 $f^2$ 在 $x_0$ 附近有正下界，积分严格大于零，矛盾"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{若 } A=0 \\text{ 或 } B=0,\\ \\text{则 } \\int_a^b fg=0,\\ \\text{不等式两端均为 }0",
+            "by": [
+              "#1",
+              "thm-5.5"
+            ],
+            "note": "$f\\equiv 0$ 或 $g\\equiv 0$；$f\\cdot g$ 可积由定理 5.5 保证"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{下设 } A>0,\\ B>0,\\ \\text{令 } \\varphi=\\dfrac{f}{\\sqrt A},\\ \\psi=\\dfrac{g}{\\sqrt B}",
+            "by": [
+              "thm-5.2"
+            ],
+            "note": "由线性性 $\\int\\varphi^2=\\int\\psi^2=1$"
+          },
+          {
+            "id": "4",
+            "claim": "\\forall x\\in[a,b]:\\ \\varphi(x)\\psi(x)\\le\\dfrac{\\varphi^2(x)+\\psi^2(x)}{2}",
+            "by": [],
+            "note": "基本不等式 $2ab\\le a^2+b^2$"
+          },
+          {
+            "id": "5",
+            "claim": "\\int_a^b\\varphi\\psi\\le\\dfrac12\\left(\\int_a^b\\varphi^2+\\int_a^b\\psi^2\\right)=1",
+            "by": [
+              "#4",
+              "cor-5.1",
+              "thm-5.2"
+            ],
+            "note": "对 #4 两边积分，用定积分的保序性与线性性"
+          },
+          {
+            "id": "6",
+            "claim": "\\text{同理 } -\\varphi\\psi\\le\\dfrac{\\varphi^2+\\psi^2}{2}\\ \\Longrightarrow\\ \\int_a^b\\varphi\\psi\\ge -1,\\ \\text{故 } \\left|\\int_a^b\\varphi\\psi\\right|\\le 1",
+            "by": [
+              "#5",
+              "cor-5.1"
+            ],
+            "note": "把 $\\varphi$ 换成 $-\\varphi$ 重复 #4–#5"
+          },
+          {
+            "id": "7",
+            "claim": "\\left|\\int_a^b fg\\right|=\\sqrt{A}\\sqrt{B}\\left|\\int_a^b\\varphi\\psi\\right|\\le\\sqrt{AB}\\ \\Longrightarrow\\ \\left(\\int_a^b fg\\right)^2\\le AB",
+            "by": [
+              "#3",
+              "#6"
+            ],
+            "note": "两边平方即得不等式；等号成立当且仅当 $f,g$ 线性相关"
           }
         ]
       }
@@ -12391,6 +12535,189 @@
               "#2"
             ],
             "note": "几何上就是「化曲为方」：曲边梯形面积等于同底等积矩形"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thm-5.21",
+      "type": "theorem",
+      "number": "定理 5.21",
+      "name": "积分第二中值定理（Bonnet 型）",
+      "name_en": "second mean value theorem for integrals (Bonnet form)",
+      "aliases": [
+        "积分第二中值定理",
+        "第二积分中值定理",
+        "第二中值定理",
+        "Bonnet 第二中值定理",
+        "second mean value theorem for integrals",
+        "Bonnet form",
+        "second mean value theorem"
+      ],
+      "origin": "supplement",
+      "chapter": 5,
+      "chapter_title": "积分",
+      "section": "5.2.2",
+      "section_title": "积分中值定理",
+      "statement": "\\text{设 } f\\in R[a,b],\\ g \\text{ 在 } [a,b] \\text{ 上单调，则 } \\exists\\xi\\in[a,b],\\ \\text{使得}\\\\\\int_a^b f(x)g(x)\\,dx=g(a)\\int_a^\\xi f(x)\\,dx+g(b)\\int_\\xi^b f(x)\\,dx.",
+      "symbols": [
+        {
+          "latex": "f\\in R[a,b]",
+          "mean": "$f$ 只需黎曼可积，不要求连续"
+        },
+        {
+          "latex": "g \\text{ 单调}",
+          "mean": "只要单调（不减或不变），单调函数必可积（定理 5.1），不必连续或可导"
+        },
+        {
+          "latex": "\\xi",
+          "mean": "由 $f,g$ 决定的中值点，位于 $[a,b]$ 内"
+        },
+        {
+          "latex": "g(a)\\int_a^\\xi f+g(b)\\int_\\xi^b f",
+          "mean": "把权函数 $g$ 连续变化的影响「冻结」为两个端点值"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-1.11",
+          "kind": "definition",
+          "note": "g 单调的表述"
+        },
+        {
+          "ref": "thm-2.31",
+          "kind": "proof",
+          "note": "闭区间上的连续函数 F 取得最小值与最大值"
+        },
+        {
+          "ref": "thm-2.33",
+          "kind": "proof",
+          "note": "介值定理定出 ξ"
+        },
+        {
+          "ref": "def-5.1",
+          "kind": "definition",
+          "note": "黎曼积分的定义用于取分划细度极限"
+        },
+        {
+          "ref": "thm-5.1",
+          "kind": "proof",
+          "note": "单调函数可积"
+        },
+        {
+          "ref": "thm-5.3",
+          "kind": "proof",
+          "note": "区间可加性把 ∫_a^b f 拆成两段"
+        },
+        {
+          "ref": "thm-5.5",
+          "kind": "proof",
+          "note": "f·g 可积性"
+        },
+        {
+          "ref": "def-5.3",
+          "kind": "proof",
+          "note": "引入变上限积分 F(x)"
+        },
+        {
+          "ref": "thm-5.8",
+          "kind": "proof",
+          "note": "F 是 f 的变上限积分且连续"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": false,
+        "method": "本库补写：用 Abel 分部求和把加权和归结为两端点值，再用变上限积分的连续性 + 介值定理定出 ξ",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "g \\text{ 单调}\\ \\Longrightarrow\\ g\\in R[a,b];\\ f,g\\in R[a,b]\\ \\Longrightarrow\\ fg\\in R[a,b]",
+            "by": [
+              "thm-5.1",
+              "thm-5.5"
+            ],
+            "note": "单调函数可积；两个可积函数之积可积，故两端积分都有意义"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{不妨设 } g \\text{ 单调不减（若 } g \\text{ 单调不增，对 } -g \\text{ 用同一论证}）",
+            "by": [],
+            "note": "把 $g$ 换成 $-g$ 后所有端点值同时变号，公式形式不变"
+          },
+          {
+            "id": "3",
+            "claim": "F(x)=\\int_a^x f(t)\\,dt,\\quad x\\in[a,b];\\quad F(a)=0,\\quad F\\in C[a,b]",
+            "by": [
+              "def-5.3",
+              "thm-5.8"
+            ],
+            "note": "$f$ 可积，故变上限积分存在且连续"
+          },
+          {
+            "id": "4",
+            "claim": "m=\\min_{[a,b]}F,\\ M=\\max_{[a,b]}F\\ \\text{存在，且}\\ m\\le F(x)\\le M",
+            "by": [
+              "#3",
+              "thm-2.31"
+            ],
+            "note": "闭区间上的连续函数取得最小值与最大值"
+          },
+          {
+            "id": "5",
+            "claim": "\\text{对 } [a,b] \\text{ 的分划 } a=x_0<x_1<\\cdots<x_n=b,\\ \\Delta F_i=F(x_i)-F(x_{i-1}):\\\\\\sum_{i=1}^{n}g(x_i)\\Delta F_i=g(b)F(b)-\\sum_{i=1}^{n-1}\\bigl(g(x_{i+1})-g(x_i)\\bigr)F(x_i)",
+            "by": [
+              "#3"
+            ],
+            "note": "Abel 分部求和（离散分部积分），反复改写即得"
+          },
+          {
+            "id": "6",
+            "claim": "g \\text{ 不减，故 } g(x_{i+1})-g(x_i)\\ge 0,\\ \\sum_{i=1}^{n-1}\\bigl(g(x_{i+1})-g(x_i)\\bigr)=g(b)-g(a);\\\\g(b)F(b)-M\\bigl(g(b)-g(a)\\bigr)\\le\\sum_{i=1}^{n}g(x_i)\\Delta F_i\\le g(b)F(b)-m\\bigl(g(b)-g(a)\\bigr)",
+            "by": [
+              "#4",
+              "#5",
+              "def-1.11"
+            ],
+            "note": "用 $m\\le F(x_i)\\le M$ 逐项放缩，正项不改变不等号方向"
+          },
+          {
+            "id": "7",
+            "claim": "\\text{令分划细度}\\to 0:\\ \\int_a^b f(x)g(x)\\,dx=g(b)F(b)-\\mu,\\ \\mu\\in\\bigl[m(g(b)-g(a)),\\ M(g(b)-g(a))\\bigr]",
+            "by": [
+              "#6",
+              "def-5.1"
+            ],
+            "note": "由黎曼积分的定义取极限；$\\mu$ 是 $\\sum(g(x_{i+1})-g(x_i))F(x_i)$ 的极限"
+          },
+          {
+            "id": "8",
+            "claim": "g(b)>g(a)\\ \\text{时令}\\ q=\\dfrac{\\mu}{g(b)-g(a)}\\in[m,M],\\ \\text{由 } F \\text{ 连续知 } \\exists\\xi\\in[a,b]:\\ F(\\xi)=q",
+            "by": [
+              "#7",
+              "thm-2.33"
+            ],
+            "note": "连续函数取到最小值与最大值之间的一切值"
+          },
+          {
+            "id": "9",
+            "claim": "\\int_a^b f(x)g(x)\\,dx=g(b)F(b)-\\bigl(g(b)-g(a)\\bigr)F(\\xi)=g(a)\\int_a^\\xi f(x)\\,dx+g(b)\\int_\\xi^b f(x)\\,dx",
+            "by": [
+              "#7",
+              "#8",
+              "thm-5.3",
+              "def-5.3"
+            ],
+            "note": "用区间可加性把 $F(b)$ 与 $F(\\xi)$ 写成两段积分"
+          },
+          {
+            "id": "10",
+            "claim": "g(b)=g(a)\\ \\text{时 } g \\text{ 为常数，任取 } \\xi\\in[a,b],\\ \\text{公式仍成立}",
+            "by": [
+              "#9",
+              "thm-5.3"
+            ],
+            "note": "此时两边都等于 $g(a)\\int_a^b f$"
           }
         ]
       }
@@ -12617,6 +12944,7 @@
         }
       ],
       "used_by": [
+        "thm-5.21",
         "thm-5.8",
         "thm-5.9"
       ],
@@ -12707,7 +13035,9 @@
           "note": "定理研究变上限积分"
         }
       ],
-      "used_by": [],
+      "used_by": [
+        "thm-5.21"
+      ],
       "proof": {
         "in_book": true,
         "method": "把增量写成小区间上的积分，用有界性与绝对值不等式估计",
@@ -17970,6 +18300,12 @@
         "label": "条件 (3) 用单调函数表述"
       },
       {
+        "source": "def-1.11",
+        "target": "thm-5.21",
+        "kind": "definition",
+        "label": "g 单调的表述"
+      },
+      {
         "source": "def-1.12",
         "target": "thm-2.3",
         "kind": "proof",
@@ -19014,6 +19350,12 @@
         "label": "连续函数取到最大值与最小值"
       },
       {
+        "source": "thm-2.31",
+        "target": "thm-5.21",
+        "kind": "proof",
+        "label": "闭区间上的连续函数 F 取得最小值与最大值"
+      },
+      {
         "source": "thm-2.32",
         "target": "thm-2.33",
         "kind": "proof",
@@ -19036,6 +19378,12 @@
         "target": "thm-5.6",
         "kind": "proof",
         "label": "用介值定理取到平均值"
+      },
+      {
+        "source": "thm-2.33",
+        "target": "thm-5.21",
+        "kind": "proof",
+        "label": "介值定理定出 ξ"
       },
       {
         "source": "thm-2.43",
@@ -19717,6 +20065,18 @@
       },
       {
         "source": "def-5.1",
+        "target": "prop-5.13",
+        "kind": "definition",
+        "label": "不等式两边都是定积分"
+      },
+      {
+        "source": "def-5.1",
+        "target": "thm-5.21",
+        "kind": "definition",
+        "label": "黎曼积分的定义用于取分划细度极限"
+      },
+      {
+        "source": "def-5.1",
         "target": "def-5.3",
         "kind": "definition",
         "label": "变上限积分是定积分"
@@ -19746,6 +20106,12 @@
         "label": "挖去奇点后仍是定积分"
       },
       {
+        "source": "thm-5.1",
+        "target": "thm-5.21",
+        "kind": "proof",
+        "label": "单调函数可积"
+      },
+      {
         "source": "thm-5.2",
         "target": "cor-5.1",
         "kind": "proof",
@@ -19753,9 +20119,21 @@
       },
       {
         "source": "thm-5.2",
+        "target": "prop-5.13",
+        "kind": "proof",
+        "label": "线性性用于归一化与逐项积分"
+      },
+      {
+        "source": "thm-5.2",
         "target": "thm-5.19",
         "kind": "proof",
         "label": "积分线性性用于拆分乘积导数的积分"
+      },
+      {
+        "source": "thm-5.3",
+        "target": "thm-5.21",
+        "kind": "proof",
+        "label": "区间可加性把 ∫_a^b f 拆成两段"
       },
       {
         "source": "thm-5.3",
@@ -19806,6 +20184,12 @@
         "label": "对非负函数 g-f 用保号性"
       },
       {
+        "source": "thm-5.4",
+        "target": "prop-5.13",
+        "kind": "proof",
+        "label": "非负连续函数积分为零则恒为零（反证）"
+      },
+      {
         "source": "cor-5.1",
         "target": "cor-5.2",
         "kind": "proof",
@@ -19816,6 +20200,12 @@
         "target": "cor-5.3",
         "kind": "proof",
         "label": "由 -|f|<=f<=|f| 用保序性"
+      },
+      {
+        "source": "cor-5.1",
+        "target": "prop-5.13",
+        "kind": "proof",
+        "label": "保序性用于逐项积分比较"
       },
       {
         "source": "cor-5.1",
@@ -19831,9 +20221,21 @@
       },
       {
         "source": "thm-5.5",
+        "target": "prop-5.13",
+        "kind": "proof",
+        "label": "f·g 的可积性"
+      },
+      {
+        "source": "thm-5.5",
         "target": "thm-5.6",
         "kind": "proof",
         "label": "f·g 的可积性由定理 5.5 保证"
+      },
+      {
+        "source": "thm-5.5",
+        "target": "thm-5.21",
+        "kind": "proof",
+        "label": "f·g 可积性"
       },
       {
         "source": "thm-5.6",
@@ -19939,6 +20341,12 @@
       },
       {
         "source": "def-5.3",
+        "target": "thm-5.21",
+        "kind": "proof",
+        "label": "引入变上限积分 F(x)"
+      },
+      {
+        "source": "def-5.3",
         "target": "thm-5.8",
         "kind": "definition",
         "label": "定理研究变上限积分"
@@ -19948,6 +20356,12 @@
         "target": "thm-5.9",
         "kind": "definition",
         "label": "定理研究变上限积分"
+      },
+      {
+        "source": "thm-5.8",
+        "target": "thm-5.21",
+        "kind": "proof",
+        "label": "F 是 f 的变上限积分且连续"
       },
       {
         "source": "thm-5.9",
