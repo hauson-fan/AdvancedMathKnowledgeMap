@@ -1,9 +1,9 @@
 {
   "meta": {
     "schema_version": "2.2",
-    "title": "大学数学 · 微积分（上册）定义/定理知识图谱",
-    "scope": "第 1 章 函数、第 2 章 极限与连续、第 3 章 导数与微分、第 4 章 微分中值定理与导数的应用、第 5 章 积分、第 6 章 微分方程",
-    "item_count": 196,
+    "title": "大学数学 · 微积分（上、下册）定义/定理知识图谱",
+    "scope": "第 1 章 函数、第 2 章 极限与连续、第 3 章 导数与微分、第 4 章 微分中值定理与导数的应用、第 5 章 积分、第 6 章 微分方程、第 7 章 向量代数与空间解析几何",
+    "item_count": 230,
     "batches": [
       {
         "batch": 1,
@@ -38,6 +38,13 @@
         "batch": 5,
         "chapters": [
           "6"
+        ],
+        "status": "delivered"
+      },
+      {
+        "batch": 6,
+        "chapters": [
+          "7"
         ],
         "status": "delivered"
       }
@@ -439,7 +446,8 @@
         "def-1.6",
         "def-1.7",
         "def-1.8",
-        "def-2.1"
+        "def-2.1",
+        "def-7.1"
       ],
       "proof": {
         "in_book": true,
@@ -496,7 +504,9 @@
         "def-4.1",
         "def-4.2",
         "def-5.1",
-        "def-6.5"
+        "def-6.5",
+        "def-7.11",
+        "prop-7.21"
       ],
       "proof": {
         "in_book": true,
@@ -17988,6 +17998,2899 @@
           }
         ]
       }
+    },
+    {
+      "id": "def-7.7",
+      "type": "definition",
+      "number": "定义 7.7",
+      "name": "空间两点间的距离公式",
+      "name_en": "distance between two points in space",
+      "aliases": [
+        "两点间距离公式",
+        "空间两点距离",
+        "两点距离",
+        "distance between two points"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.1",
+      "section_title": "空间直角坐标系",
+      "statement": "\\text{设 } M_1(x_1,y_1,z_1),\\ M_2(x_2,y_2,z_2)\\in\\mathbb{R}^3,\\ \\text{则两点间的距离为}\\\\d=|M_1M_2|=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}.",
+      "symbols": [
+        {
+          "latex": "|M_1M_2|",
+          "mean": "两点间的距离，也是向量 $\\overrightarrow{M_1M_2}$ 的模"
+        },
+        {
+          "latex": "(x_2-x_1,\\ y_2-y_1,\\ z_2-z_1)",
+          "mean": "向量 $\\overrightarrow{M_1M_2}$ 的坐标"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.1",
+          "kind": "definition",
+          "note": "定义中引用"
+        }
+      ],
+      "used_by": [
+        "def-7.8",
+        "thm-7.1",
+        "prop-7.10",
+        "prop-7.14",
+        "prop-7.17"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "过两点作平行于坐标平面的平面，化为长方体的对角线",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{向量 } \\overrightarrow{M_1M_2}=(x_2-x_1,\\ y_2-y_1,\\ z_2-z_1)",
+            "by": [
+              "def-7.1"
+            ],
+            "note": "以起点为原点的有向线段坐标"
+          },
+          {
+            "id": "2",
+            "claim": "|M_1M_2|^2=(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2",
+            "by": [
+              "#1"
+            ],
+            "note": "以 $|x_2-x_1|,|y_2-y_1|,|z_2-z_1|$ 为棱的长方体，其对角线长由空间勾股定理给出"
+          },
+          {
+            "id": "3",
+            "claim": "d=|M_1M_2|=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}",
+            "by": [
+              "#2"
+            ],
+            "note": "距离非负，取算术平方根"
+          }
+        ]
+      }
+    },
+    {
+      "id": "def-7.1",
+      "type": "definition",
+      "number": "定义 7.1",
+      "name": "三维向量（向量的坐标）",
+      "name_en": "three-dimensional vector (components and coordinates)",
+      "aliases": [
+        "向量",
+        "三维向量",
+        "二维向量",
+        "向量的坐标",
+        "向量的分量",
+        "vector"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.2.1",
+      "section_title": "向量的概念",
+      "statement": "\\text{一个三元有序实数组 } (a_1,a_2,a_3) \\text{ 称为一个三维向量，全体三维向量记作 } \\mathbb{V}_3;\\ \\text{一个二元有序实数组 } (a_1,a_2) \\text{ 称为二维向量，全体记作 } \\mathbb{V}_2.\\\\\\text{实数 } a_1,a_2,a_3 \\text{ 称为向量的分量（坐标）}.",
+      "symbols": [
+        {
+          "latex": "\\mathbf{a}=(a_1,a_2,a_3)",
+          "mean": "向量及其分量表示"
+        },
+        {
+          "latex": "\\overrightarrow{OP}",
+          "mean": "以原点 $O$ 为起点、$P$ 为终点的向量（定位向量）"
+        },
+        {
+          "latex": "\\mathbb{V}_3",
+          "mean": "全体三维向量构成的集合"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-1.3",
+          "kind": "definition",
+          "note": "定义中引用"
+        }
+      ],
+      "used_by": [
+        "def-7.7",
+        "def-7.8",
+        "def-7.2",
+        "def-7.3",
+        "prop-7.1",
+        "prop-7.5",
+        "prop-7.2",
+        "def-7.4",
+        "def-7.5",
+        "prop-7.9",
+        "def-7.10",
+        "prop-7.10",
+        "prop-7.11",
+        "def-7.11"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{定义条款：三维向量就是三元有序实数组，坐标确定向量}",
+            "by": [
+              "def-1.3"
+            ],
+            "note": "向量与三维有序数组之间建立一一对应（映射）"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{向量 } \\mathbf{a}=\\overrightarrow{OP} \\text{ 与点 } P(a_1,a_2,a_3) \\text{ 互相唯一确定}",
+            "by": [
+              "#1"
+            ],
+            "note": "此向量称为点 $P$ 的定位向量"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{有向线段 } AB \\text{ 表示向量 } \\overrightarrow{AB}=(x_B-x_A,\\ y_B-y_A,\\ z_B-z_A)",
+            "by": [
+              "#2"
+            ],
+            "note": "终点坐标减起点坐标; 这里 $A(x_A,y_A,z_A),\\ B(x_B,y_B,z_B)$"
+          }
+        ]
+      }
+    },
+    {
+      "id": "def-7.8",
+      "type": "definition",
+      "number": "定义 7.8",
+      "name": "向量的模、单位向量与标准基",
+      "name_en": "length, unit vector and standard basis of vectors",
+      "aliases": [
+        "向量的模",
+        "单位向量",
+        "单位化",
+        "标准基",
+        "模",
+        "length of vector"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.2.2",
+      "section_title": "向量的线性运算",
+      "statement": "\\text{向量 } \\mathbf{a}=(a_1,a_2,a_3) \\text{ 的模为}\\\\|\\mathbf{a}|=\\sqrt{a_1^2+a_2^2+a_3^2}.\\\\\\text{模为 }1\\text{ 的向量称为单位向量；当 }\\mathbf{a}\\ne\\mathbf{0}\\text{ 时，}\\mathbf{a}^0=\\dfrac{\\mathbf{a}}{|\\mathbf{a}|} \\text{ 是与 }\\mathbf{a}\\text{ 同方向的单位向量，称为单位化}.\\\\\\mathbf{i}=(1,0,0),\\ \\mathbf{j}=(0,1,0),\\ \\mathbf{k}=(0,0,1) \\text{ 是两两垂直的标准单位向量，}\\mathbf{a}=a_1\\mathbf{i}+a_2\\mathbf{j}+a_3\\mathbf{k}.",
+      "symbols": [
+        {
+          "latex": "|\\mathbf{a}|",
+          "mean": "向量的模（长度）"
+        },
+        {
+          "latex": "\\mathbf{a}^0=\\dfrac{\\mathbf{a}}{|\\mathbf{a}|}",
+          "mean": "与 $\\mathbf{a}$ 同方向的单位向量"
+        },
+        {
+          "latex": "\\mathbf{i},\\mathbf{j},\\mathbf{k}",
+          "mean": "分别与 $x,y,z$ 轴正向相同的标准单位向量"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.7",
+          "kind": "definition",
+          "note": "定义中引用"
+        },
+        {
+          "ref": "def-7.1",
+          "kind": "definition",
+          "note": "定义中引用"
+        },
+        {
+          "ref": "def-7.2",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [
+        "def-7.3",
+        "prop-7.1",
+        "def-7.4",
+        "thm-7.1",
+        "prop-7.7",
+        "prop-7.6",
+        "def-7.5",
+        "thm-7.2",
+        "def-7.9",
+        "def-7.10",
+        "prop-7.11",
+        "prop-7.12",
+        "prop-7.21"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "|\\mathbf{a}|=\\sqrt{a_1^2+a_2^2+a_3^2}",
+            "by": [
+              "def-7.7",
+              "def-7.1"
+            ],
+            "note": "$\\mathbf{a}$ 是点 $P(a_1,a_2,a_3)$ 的定位向量，模即 $|OP|$"
+          },
+          {
+            "id": "2",
+            "claim": "\\mathbf{a}\\ne\\mathbf{0}\\ \\Rightarrow\\ \\left|\\dfrac{\\mathbf{a}}{|\\mathbf{a}|}\\right|=\\dfrac{|\\mathbf{a}|}{|\\mathbf{a}|}=1",
+            "by": [
+              "#1"
+            ],
+            "note": "数乘的模等于模的数乘"
+          },
+          {
+            "id": "3",
+            "claim": "\\mathbf{a}=a_1\\mathbf{i}+a_2\\mathbf{j}+a_3\\mathbf{k}",
+            "by": [
+              "#1",
+              "def-7.2"
+            ],
+            "note": "按分量展开"
+          }
+        ]
+      }
+    },
+    {
+      "id": "def-7.2",
+      "type": "definition",
+      "number": "定义 7.2",
+      "name": "向量的加法",
+      "name_en": "addition of vectors",
+      "aliases": [
+        "向量加法",
+        "三角形法则",
+        "平行四边形法则",
+        "vector addition"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.2.2",
+      "section_title": "向量的线性运算",
+      "statement": "\\text{设 } \\mathbf{a}=(a_1,a_2,a_3),\\ \\mathbf{b}=(b_1,b_2,b_3),\\ \\text{则}\\\\\\mathbf{a}+\\mathbf{b}=(a_1+b_1,\\ a_2+b_2,\\ a_3+b_3).\\\\\\text{几何上，向量加法满足三角形法则与平行四边形法则}.",
+      "symbols": [
+        {
+          "latex": "\\mathbf{a}+\\mathbf{b}",
+          "mean": "对应分量相加得到的和向量"
+        },
+        {
+          "latex": "\\mathbf{a}-\\mathbf{b}=\\mathbf{a}+(-\\mathbf{b})",
+          "mean": "减去向量即加上它的负向量"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.1",
+          "kind": "definition",
+          "note": "定义中引用"
+        }
+      ],
+      "used_by": [
+        "def-7.8",
+        "prop-7.2",
+        "prop-7.3",
+        "prop-7.7"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{定义条款：对应分量相加}",
+            "by": [
+              "def-7.1"
+            ],
+            "note": "向量用坐标表示后，加法按分量定义"
+          },
+          {
+            "id": "2",
+            "claim": "\\mathbf{a}+\\mathbf{b}\\ \\text{以 } \\mathbf{a},\\mathbf{b}\\text{ 为邻边构成平行四边形的对角线表示}",
+            "by": [
+              "#1"
+            ],
+            "note": "首尾相接的三角形法则与共起点的平行四边形法则一致"
+          },
+          {
+            "id": "3",
+            "claim": "\\mathbf{a}-\\mathbf{b}=(a_1-b_1,\\ a_2-b_2,\\ a_3-b_3)",
+            "by": [
+              "#1"
+            ],
+            "note": "加法满足交换律与结合律，零向量是单位元"
+          }
+        ]
+      }
+    },
+    {
+      "id": "def-7.3",
+      "type": "definition",
+      "number": "定义 7.3",
+      "name": "向量的数乘",
+      "name_en": "scalar multiplication of vectors",
+      "aliases": [
+        "数乘",
+        "向量的数乘",
+        "数乘向量",
+        "scalar multiplication"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.2.2",
+      "section_title": "向量的线性运算",
+      "statement": "\\text{设 } \\mathbf{a}=(a_1,a_2,a_3),\\ \\lambda\\in\\mathbb{R},\\ \\text{则}\\\\\\lambda\\mathbf{a}=(\\lambda a_1,\\ \\lambda a_2,\\ \\lambda a_3).\\\\\\text{当 }\\lambda>0\\text{ 时 }\\lambda\\mathbf{a}\\text{ 与 }\\mathbf{a}\\text{ 同向，}\\lambda<0\\text{ 时反向，且 }|\\lambda\\mathbf{a}|=|\\lambda|\\,|\\mathbf{a}|.",
+      "symbols": [
+        {
+          "latex": "\\lambda\\mathbf{a}",
+          "mean": "实数 $\\lambda$ 与向量 $\\mathbf{a}$ 的数乘"
+        },
+        {
+          "latex": "|\\lambda\\mathbf{a}|=|\\lambda|\\,|\\mathbf{a}|",
+          "mean": "数乘对模的伸缩作用"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.1",
+          "kind": "definition",
+          "note": "定义中引用"
+        },
+        {
+          "ref": "def-7.8",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [
+        "prop-7.1",
+        "prop-7.7",
+        "prop-7.6",
+        "prop-7.10"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\lambda\\mathbf{a}=(\\lambda a_1,\\ \\lambda a_2,\\ \\lambda a_3)",
+            "by": [
+              "def-7.1"
+            ],
+            "note": "定义条款：各分量同乘 $\\lambda$"
+          },
+          {
+            "id": "2",
+            "claim": "|\\lambda\\mathbf{a}|=|\\lambda|\\sqrt{a_1^2+a_2^2+a_3^2}=|\\lambda|\\,|\\mathbf{a}|",
+            "by": [
+              "#1",
+              "def-7.8"
+            ],
+            "note": "提出因子 $|\\lambda|$"
+          },
+          {
+            "id": "3",
+            "claim": "\\lambda>0\\ \\text{同向};\\ \\lambda<0\\ \\text{反向};\\ \\lambda=0\\ \\text{得零向量}",
+            "by": [
+              "#1",
+              "#2"
+            ],
+            "note": "数乘的几何意义"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.1",
+      "type": "proposition",
+      "number": "命题 7.1",
+      "name": "两向量平行的充要条件",
+      "name_en": "criterion for parallel vectors",
+      "aliases": [
+        "向量平行",
+        "向量共线",
+        "平行条件",
+        "parallel vectors"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.2.2",
+      "section_title": "向量的线性运算",
+      "statement": "\\text{设 } \\mathbf{a},\\mathbf{b} \\text{ 为向量，则}\\\\\\mathbf{a}\\parallel\\mathbf{b}\\iff \\exists\\lambda\\in\\mathbb{R},\\ \\text{使 } \\mathbf{b}=\\lambda\\mathbf{a}\\ \\text{或}\\ \\mathbf{a}=\\lambda\\mathbf{b}.",
+      "symbols": [
+        {
+          "latex": "\\parallel",
+          "mean": "方向相同或相反；零向量与任意向量平行"
+        },
+        {
+          "latex": "\\lambda",
+          "mean": "实数比例因子"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.8",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.3",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [
+        "prop-7.5",
+        "prop-7.2",
+        "prop-7.3",
+        "prop-7.4",
+        "def-7.9",
+        "def-7.10",
+        "prop-7.10",
+        "prop-7.18"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "按 a 是否为零向量分情况构造比例因子",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\mathbf{a}\\ne\\mathbf{0},\\ \\mathbf{a}\\parallel\\mathbf{b}\\ \\Rightarrow\\ \\lambda=\\dfrac{|\\mathbf{b}|}{|\\mathbf{a}|}\\ \\text{（同向取正、反向取负）}",
+            "by": [
+              "def-7.8",
+              "def-7.1"
+            ],
+            "note": "由模长比例与方向确定比例因子"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{此时 } \\mathbf{b}=\\lambda\\mathbf{a};\\ \\mathbf{a}=\\mathbf{0}\\ \\text{时取 }\\lambda=0",
+            "by": [
+              "#1",
+              "def-7.3"
+            ],
+            "note": "零向量与任意向量平行"
+          },
+          {
+            "id": "3",
+            "claim": "\\lambda\\in\\mathbb{R}\\ \\text{使 } \\mathbf{b}=\\lambda\\mathbf{a}\\ \\Rightarrow\\ \\mathbf{a}\\parallel\\mathbf{b}",
+            "by": [
+              "#2",
+              "def-7.3"
+            ],
+            "note": "数乘向量的方向与原向量同向或反向"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.5",
+      "type": "proposition",
+      "number": "命题 7.5",
+      "name": "定比分点公式",
+      "name_en": "section formula (point dividing a segment in a given ratio)",
+      "aliases": [
+        "定比分点",
+        "分点公式",
+        "section formula"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.2.2",
+      "section_title": "向量的线性运算",
+      "statement": "\\text{设 } M_1(x_1,y_1,z_1),\\ M_2(x_2,y_2,z_2)\\in\\mathbb{R}^3,\\ M \\text{ 在直线 } M_1M_2 \\text{上且 } \\overrightarrow{M_1M}=\\lambda\\overrightarrow{MM_2}\\ (\\lambda\\ne -1),\\ \\text{则}\\\\x=\\dfrac{x_1+\\lambda x_2}{1+\\lambda},\\quad y=\\dfrac{y_1+\\lambda y_2}{1+\\lambda},\\quad z=\\dfrac{z_1+\\lambda z_2}{1+\\lambda}.",
+      "symbols": [
+        {
+          "latex": "\\overrightarrow{M_1M}=\\lambda\\overrightarrow{MM_2}",
+          "mean": "分比关系"
+        },
+        {
+          "latex": "\\lambda",
+          "mean": "$M$ 内分线段时 $\\lambda>0$，在线段外时 $\\lambda<0$"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "prop-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "把向量等式化为坐标等式并解出 M",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\overrightarrow{M_1M}=\\lambda\\overrightarrow{MM_2}",
+            "by": [
+              "prop-7.1"
+            ],
+            "note": "$M_1M$ 与 $MM_2$ 共线，方向按 $\\lambda$ 的符号"
+          },
+          {
+            "id": "2",
+            "claim": "(x-x_1,\\ y-y_1,\\ z-z_1)=\\lambda(x_2-x,\\ y_2-y,\\ z_2-z)",
+            "by": [
+              "#1",
+              "def-7.1"
+            ],
+            "note": "用终点坐标减起点坐标"
+          },
+          {
+            "id": "3",
+            "claim": "x=\\dfrac{x_1+\\lambda x_2}{1+\\lambda},\\ y=\\dfrac{y_1+\\lambda y_2}{1+\\lambda},\\ z=\\dfrac{z_1+\\lambda z_2}{1+\\lambda}",
+            "by": [
+              "#2"
+            ],
+            "note": "移项解出 $x,y,z$；$\\lambda=-1$ 时分母为零，需另行讨论"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.2",
+      "type": "proposition",
+      "number": "命题 7.2",
+      "name": "共面向量定理",
+      "name_en": "coplanar vectors",
+      "aliases": [
+        "共面向量",
+        "共面条件",
+        "coplanar vectors"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.2.2",
+      "section_title": "向量的线性运算",
+      "statement": "\\text{若向量 } \\mathbf{a},\\mathbf{b},\\mathbf{c} \\text{ 共面，且 } \\mathbf{a},\\mathbf{b} \\text{ 不共线，}\\text{则存在实数 } \\lambda,\\mu,\\ \\text{使}\\\\\\mathbf{c}=\\lambda\\mathbf{a}+\\mu\\mathbf{b}.",
+      "symbols": [
+        {
+          "latex": "\\text{共面}",
+          "mean": "把起点移到同一点后，终点都在同一平面上"
+        },
+        {
+          "latex": "\\lambda\\mathbf{a}+\\mu\\mathbf{b}",
+          "mean": "$ \\mathbf{a},\\mathbf{b}$ 的线性组合"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.2",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "prop-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [
+        "prop-7.3"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "过 c 的终点作两条分别平行于 a,b 的直线，化为平行四边形",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{将 } \\mathbf{a},\\mathbf{b},\\mathbf{c} \\text{ 起点移至同一点 } O,\\ \\text{因 } \\mathbf{a},\\mathbf{b} \\text{ 不共线，它们确定一个平面}",
+            "by": [
+              "def-7.1",
+              "prop-7.1"
+            ],
+            "note": "共面向量放在同一平面内"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{过 } \\mathbf{c} \\text{ 的终点作平行于 } \\mathbf{a},\\mathbf{b}\\text{ 的直线，与 } \\mathbf{a},\\mathbf{b} \\text{ 所在直线交于 } E,F",
+            "by": [
+              "#1"
+            ],
+            "note": "构成平行四边形"
+          },
+          {
+            "id": "3",
+            "claim": "\\overrightarrow{OE}=\\lambda\\mathbf{a},\\ \\overrightarrow{OF}=\\mu\\mathbf{b},\\ \\text{故 } \\mathbf{c}=\\lambda\\mathbf{a}+\\mu\\mathbf{b}",
+            "by": [
+              "#2",
+              "prop-7.1",
+              "def-7.2"
+            ],
+            "note": "由平行四边形法则相加"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.3",
+      "type": "proposition",
+      "number": "命题 7.3",
+      "name": "空间向量分解定理",
+      "name_en": "decomposition of a vector in a basis of three non-coplanar vectors",
+      "aliases": [
+        "空间向量分解",
+        "基与线性组合",
+        "decomposition in a basis"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.2.2",
+      "section_title": "向量的线性运算",
+      "statement": "\\text{若 } \\mathbf{a},\\mathbf{b},\\mathbf{c} \\text{ 不共面，则对任一向量 } \\mathbf{d},\\ \\text{存在实数 } \\lambda,\\mu,\\nu,\\ \\text{使}\\\\\\mathbf{d}=\\lambda\\mathbf{a}+\\mu\\mathbf{b}+\\nu\\mathbf{c}.",
+      "symbols": [
+        {
+          "latex": "\\lambda\\mathbf{a}+\\mu\\mathbf{b}+\\nu\\mathbf{c}",
+          "mean": "$ \\mathbf{a},\\mathbf{b},\\mathbf{c}$ 的线性组合"
+        },
+        {
+          "latex": "\\text{不共面}",
+          "mean": "三个向量不在同一平面内，可构成空间的一组基"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.2",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "prop-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "prop-7.2",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": false,
+        "method": "本库补写：作平行六面体，两次使用共面向量定理",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{以 } \\mathbf{a},\\mathbf{b},\\mathbf{c} \\text{ 为邻边作平行六面体}",
+            "by": [
+              "prop-7.2"
+            ],
+            "note": "三个不共面向量确定平行六面体"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{将 } \\mathbf{d} \\text{ 的终点平移后，可分解到三个棱方向上}",
+            "by": [
+              "#1",
+              "prop-7.2"
+            ],
+            "note": "先在由两条棱确定的平面内分解，再分解第三个方向"
+          },
+          {
+            "id": "3",
+            "claim": "\\mathbf{d}=\\lambda\\mathbf{a}+\\mu\\mathbf{b}+\\nu\\mathbf{c}",
+            "by": [
+              "#2",
+              "def-7.2",
+              "prop-7.1"
+            ],
+            "note": "三个系数由平行六面体的棱长比例确定"
+          }
+        ]
+      }
+    },
+    {
+      "id": "def-7.4",
+      "type": "definition",
+      "number": "定义 7.4",
+      "name": "向量的数量积（点积）",
+      "name_en": "dot product (scalar product) of vectors",
+      "aliases": [
+        "数量积",
+        "内积",
+        "点积",
+        "dot product",
+        "scalar product"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.3.1",
+      "section_title": "向量的数量积",
+      "statement": "\\text{设 } \\mathbf{a}=(a_1,a_2,a_3),\\ \\mathbf{b}=(b_1,b_2,b_3),\\ \\text{称实数}\\\\\\mathbf{a}\\cdot\\mathbf{b}=a_1b_1+a_2b_2+a_3b_3\\\\\\text{为 } \\mathbf{a} \\text{ 与 } \\mathbf{b} \\text{ 的数量积（也称为内积、点积）}.",
+      "symbols": [
+        {
+          "latex": "\\mathbf{a}\\cdot\\mathbf{b}",
+          "mean": "数量积的结果是一个实数"
+        },
+        {
+          "latex": "\\mathbf{a}\\cdot\\mathbf{a}=|\\mathbf{a}|^2",
+          "mean": "数量积与模的关系"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.1",
+          "kind": "definition",
+          "note": "定义中引用"
+        },
+        {
+          "ref": "def-7.8",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [
+        "thm-7.1",
+        "prop-7.7",
+        "thm-7.2",
+        "def-7.6",
+        "def-7.9",
+        "prop-7.9",
+        "prop-7.11"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{定义条款：对应分量乘积之和}",
+            "by": [
+              "def-7.1"
+            ],
+            "note": "结果是一个实数（数量），不是向量"
+          },
+          {
+            "id": "2",
+            "claim": "\\mathbf{a}\\cdot\\mathbf{a}=a_1^2+a_2^2+a_3^2=|\\mathbf{a}|^2",
+            "by": [
+              "#1",
+              "def-7.8"
+            ],
+            "note": "用数量积表示向量的模"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{数量积满足交换律、数乘结合律与分配律}",
+            "by": [
+              "#1"
+            ],
+            "note": "由实数乘法运算律直接验证"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thm-7.1",
+      "type": "theorem",
+      "number": "定理 7.1",
+      "name": "数量积的几何表示",
+      "name_en": "geometric formula for the dot product",
+      "aliases": [
+        "数量积的几何意义",
+        "点积公式",
+        "a·b=|a||b|cosθ"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.3.1",
+      "section_title": "向量的数量积",
+      "statement": "\\text{设 } \\mathbf{a},\\mathbf{b}\\ne\\mathbf{0},\\ \\theta=\\langle\\mathbf{a},\\mathbf{b}\\rangle\\in[0,\\pi]\\ \\text{为两向量的夹角，则}\\\\\\mathbf{a}\\cdot\\mathbf{b}=|\\mathbf{a}|\\,|\\mathbf{b}|\\cos\\theta.",
+      "symbols": [
+        {
+          "latex": "\\theta=\\langle\\mathbf{a},\\mathbf{b}\\rangle",
+          "mean": "两向量之间的夹角"
+        },
+        {
+          "latex": "\\cos\\theta",
+          "mean": "由余弦定理导出"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.7",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.8",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.4",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [
+        "prop-7.7",
+        "prop-7.6",
+        "thm-7.2",
+        "prop-7.4",
+        "prop-7.8",
+        "def-7.9",
+        "prop-7.11",
+        "prop-7.12",
+        "prop-7.13"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "用余弦定理比较向量差的模的两种表达式",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "|\\mathbf{a}-\\mathbf{b}|^2=|\\mathbf{a}|^2+|\\mathbf{b}|^2-2\\mathbf{a}\\cdot\\mathbf{b}",
+            "by": [
+              "def-7.4",
+              "def-7.8"
+            ],
+            "note": "按分量展开差向量的模的平方"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{由余弦定理 } |\\mathbf{a}-\\mathbf{b}|^2=|\\mathbf{a}|^2+|\\mathbf{b}|^2-2|\\mathbf{a}||\\mathbf{b}|\\cos\\theta",
+            "by": [
+              "def-7.7",
+              "def-7.8"
+            ],
+            "note": "三角形两边及其夹角"
+          },
+          {
+            "id": "3",
+            "claim": "\\mathbf{a}\\cdot\\mathbf{b}=|\\mathbf{a}|\\,|\\mathbf{b}|\\cos\\theta",
+            "by": [
+              "#1",
+              "#2"
+            ],
+            "note": "比较两式即得"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.7",
+      "type": "proposition",
+      "number": "命题 7.7",
+      "name": "数量积的性质与垂直条件",
+      "name_en": "properties of the dot product and orthogonality",
+      "aliases": [
+        "数量积的性质",
+        "向量垂直",
+        "正交",
+        "a·b=0"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.3.1",
+      "section_title": "向量的数量积",
+      "statement": "\\text{数量积满足：}\\ \\mathbf{a}\\cdot\\mathbf{b}=\\mathbf{b}\\cdot\\mathbf{a};\\ (\\lambda\\mathbf{a})\\cdot\\mathbf{b}=\\lambda(\\mathbf{a}\\cdot\\mathbf{b});\\ (\\mathbf{a}+\\mathbf{b})\\cdot\\mathbf{c}=\\mathbf{a}\\cdot\\mathbf{c}+\\mathbf{b}\\cdot\\mathbf{c}.\\\\\\mathbf{a}\\cdot\\mathbf{a}=|\\mathbf{a}|^2;\\qquad \\mathbf{a}\\perp\\mathbf{b}\\iff \\mathbf{a}\\cdot\\mathbf{b}=0.",
+      "symbols": [
+        {
+          "latex": "\\mathbf{a}\\perp\\mathbf{b}",
+          "mean": "两向量互相垂直（正交）"
+        },
+        {
+          "latex": "\\mathbf{a}\\cdot\\mathbf{b}=0",
+          "mean": "非零向量垂直的充要条件；零向量与任意向量垂直"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.8",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.2",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.3",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.4",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "thm-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "由坐标定义验证运算律，垂直条件由几何公式取 θ=π/2",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\mathbf{a}\\cdot\\mathbf{b}=\\mathbf{b}\\cdot\\mathbf{a},\\ (\\lambda\\mathbf{a})\\cdot\\mathbf{b}=\\lambda(\\mathbf{a}\\cdot\\mathbf{b}),\\ (\\mathbf{a}+\\mathbf{b})\\cdot\\mathbf{c}=\\mathbf{a}\\cdot\\mathbf{c}+\\mathbf{b}\\cdot\\mathbf{c}",
+            "by": [
+              "def-7.4",
+              "def-7.2",
+              "def-7.3"
+            ],
+            "note": "由实数乘法的交换律、结合律与分配律"
+          },
+          {
+            "id": "2",
+            "claim": "\\mathbf{a}\\cdot\\mathbf{a}=|\\mathbf{a}|^2",
+            "by": [
+              "def-7.4",
+              "def-7.8"
+            ],
+            "note": "$a_1^2+a_2^2+a_3^2=|\\mathbf{a}|^2$"
+          },
+          {
+            "id": "3",
+            "claim": "\\mathbf{a}\\perp\\mathbf{b}\\iff \\theta=\\dfrac{\\pi}{2}\\iff \\mathbf{a}\\cdot\\mathbf{b}=|\\mathbf{a}||\\mathbf{b}|\\cos\\dfrac{\\pi}{2}=0",
+            "by": [
+              "thm-7.1"
+            ],
+            "note": "其中零向量与任意向量垂直，单独讨论"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.6",
+      "type": "proposition",
+      "number": "命题 7.6",
+      "name": "方向余弦与投影公式",
+      "name_en": "direction cosines and projection of a vector",
+      "aliases": [
+        "方向角",
+        "方向余弦",
+        "投影",
+        "投影向量",
+        "direction cosine",
+        "projection"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.3.1",
+      "section_title": "向量的数量积",
+      "statement": "\\text{设 } \\mathbf{a}=(a_1,a_2,a_3)\\ne\\mathbf{0},\\ \\text{其与非零向量方向角为 }\\alpha,\\beta,\\gamma\\in[0,\\pi],\\ \\text{则}\\\\\\cos\\alpha=\\dfrac{a_1}{|\\mathbf{a}|},\\quad \\cos\\beta=\\dfrac{a_2}{|\\mathbf{a}|},\\quad \\cos\\gamma=\\dfrac{a_3}{|\\mathbf{a}|},\\quad \\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1.\\\\\\text{向量 } \\mathbf{b} \\text{ 在 } \\mathbf{a}\\ (\\mathbf{a}\\ne\\mathbf{0}) \\text{ 上的投影为 } |\\mathbf{b}|\\cos\\langle\\mathbf{a},\\mathbf{b}\\rangle=\\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{a}|};\\\\\\text{投影向量为 } \\mathrm{proj}_{\\mathbf{a}}\\mathbf{b}=\\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{a}|^2}\\,\\mathbf{a}.",
+      "symbols": [
+        {
+          "latex": "\\alpha,\\beta,\\gamma",
+          "mean": "向量与三条坐标轴正向的夹角，称为方向角"
+        },
+        {
+          "latex": "\\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{a}|}",
+          "mean": "数量投影（可正可负）"
+        },
+        {
+          "latex": "\\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{a}|^2}\\mathbf{a}",
+          "mean": "投影向量"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.8",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.3",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "thm-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "用数量积与标准基的夹角求方向余弦，再用夹角公式求投影",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\cos\\alpha=\\dfrac{\\mathbf{a}\\cdot\\mathbf{i}}{|\\mathbf{a}||\\mathbf{i}|}=\\dfrac{a_1}{|\\mathbf{a}|},\\ \\text{同理 } \\cos\\beta=\\dfrac{a_2}{|\\mathbf{a}|},\\ \\cos\\gamma=\\dfrac{a_3}{|\\mathbf{a}|}",
+            "by": [
+              "thm-7.1",
+              "def-7.8"
+            ],
+            "note": "$\\mathbf{i},\\mathbf{j},\\mathbf{k}$ 分别是三条坐标轴正向的单位向量"
+          },
+          {
+            "id": "2",
+            "claim": "\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=\\dfrac{a_1^2+a_2^2+a_3^2}{|\\mathbf{a}|^2}=1",
+            "by": [
+              "#1",
+              "def-7.8"
+            ],
+            "note": "方向余弦组成单位向量 $(\\cos\\alpha,\\cos\\beta,\\cos\\gamma)=\\mathbf{a}/|\\mathbf{a}|$"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{投影}=\\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{a}|}",
+            "by": [
+              "thm-7.1"
+            ],
+            "note": "由 $|\\mathbf{b}|\\cos\\theta$ 与数量积公式得"
+          },
+          {
+            "id": "4",
+            "claim": "\\mathrm{proj}_{\\mathbf{a}}\\mathbf{b}=\\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{a}|^2}\\,\\mathbf{a}",
+            "by": [
+              "#3",
+              "def-7.8",
+              "def-7.3"
+            ],
+            "note": "投影向量方向沿 $\\mathbf{a}$，大小为数量投影的绝对值（符号并入系数）"
+          }
+        ]
+      }
+    },
+    {
+      "id": "def-7.5",
+      "type": "definition",
+      "number": "定义 7.5",
+      "name": "向量的向量积（叉积）",
+      "name_en": "cross product (vector product) of vectors",
+      "aliases": [
+        "向量积",
+        "外积",
+        "叉积",
+        "cross product",
+        "vector product"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.3.2",
+      "section_title": "向量的向量积",
+      "statement": "\\text{设 } \\mathbf{a}=(a_1,a_2,a_3),\\ \\mathbf{b}=(b_1,b_2,b_3),\\ \\text{定义}\\\\\\mathbf{a}\\times\\mathbf{b}=(a_2b_3-a_3b_2,\\ a_3b_1-a_1b_3,\\ a_1b_2-a_2b_1),\\\\\\text{并可用行列式表示为 } \\mathbf{a}\\times\\mathbf{b}=\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\a_1&a_2&a_3\\\\b_1&b_2&b_3\\end{vmatrix}.\\\\\\text{向量积也称为外积、叉积}.",
+      "symbols": [
+        {
+          "latex": "\\mathbf{a}\\times\\mathbf{b}",
+          "mean": "向量积的结果是向量"
+        },
+        {
+          "latex": "\\mathbf{a}\\times\\mathbf{b}\\ne\\mathbf{b}\\times\\mathbf{a}",
+          "mean": "一般地 $\\mathbf{a}\\times\\mathbf{b}=-(\\mathbf{b}\\times\\mathbf{a})$"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.1",
+          "kind": "definition",
+          "note": "定义中引用"
+        },
+        {
+          "ref": "def-7.8",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [
+        "thm-7.2",
+        "prop-7.4",
+        "def-7.6",
+        "prop-7.10",
+        "prop-7.13"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{定义条款：按坐标公式定义向量积}",
+            "by": [
+              "def-7.1"
+            ],
+            "note": "结果仍是一个向量"
+          },
+          {
+            "id": "2",
+            "claim": "\\mathbf{a}\\times\\mathbf{b}=\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\a_1&a_2&a_3\\\\b_1&b_2&b_3\\end{vmatrix}",
+            "by": [
+              "#1",
+              "def-7.8"
+            ],
+            "note": "按第一行展开行列式"
+          },
+          {
+            "id": "3",
+            "claim": "\\mathbf{a}\\times\\mathbf{a}=\\mathbf{0}",
+            "by": [
+              "#1"
+            ],
+            "note": "两行相同的行列式为零"
+          }
+        ]
+      }
+    },
+    {
+      "id": "thm-7.2",
+      "type": "theorem",
+      "number": "定理 7.2",
+      "name": "向量积的几何意义",
+      "name_en": "geometric meaning of the cross product",
+      "aliases": [
+        "向量积的模",
+        "右手法则",
+        "叉积的几何意义",
+        "cross product geometry"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.3.2",
+      "section_title": "向量的向量积",
+      "statement": "\\text{设 } \\mathbf{a},\\mathbf{b}\\ne\\mathbf{0},\\ \\theta=\\langle\\mathbf{a},\\mathbf{b}\\rangle,\\ \\text{则}\\\\(1)\\ |\\mathbf{a}\\times\\mathbf{b}|=|\\mathbf{a}|\\,|\\mathbf{b}|\\sin\\theta;\\\\(2)\\ \\mathbf{a}\\times\\mathbf{b}\\ \\text{同时垂直于 }\\mathbf{a},\\mathbf{b},\\ \\text{且 } \\mathbf{a},\\mathbf{b},\\mathbf{a}\\times\\mathbf{b}\\ \\text{按右手法则排列}.",
+      "symbols": [
+        {
+          "latex": "|\\mathbf{a}\\times\\mathbf{b}|",
+          "mean": "向量积的模，几何上是平行四边形面积"
+        },
+        {
+          "latex": "\\text{右手法则}",
+          "mean": "右手四指从 $\\mathbf{a}$ 转向 $\\mathbf{b}$，拇指指向 $\\mathbf{a}\\times\\mathbf{b}$"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.8",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.4",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "thm-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.5",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [
+        "prop-7.4",
+        "prop-7.8",
+        "prop-7.10",
+        "prop-7.13"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "用坐标展开模的平方并与余弦定理比较，方向由定义验证垂直与右手法则",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "|\\mathbf{a}\\times\\mathbf{b}|^2=|\\mathbf{a}|^2|\\mathbf{b}|^2-(\\mathbf{a}\\cdot\\mathbf{b})^2",
+            "by": [
+              "def-7.5",
+              "def-7.4",
+              "def-7.8"
+            ],
+            "note": "按坐标展开并合并同类项"
+          },
+          {
+            "id": "2",
+            "claim": "|\\mathbf{a}\\times\\mathbf{b}|^2=|\\mathbf{a}|^2|\\mathbf{b}|^2(1-\\cos^2\\theta)=|\\mathbf{a}|^2|\\mathbf{b}|^2\\sin^2\\theta",
+            "by": [
+              "#1",
+              "thm-7.1"
+            ],
+            "note": "用数量积的几何公式代入"
+          },
+          {
+            "id": "3",
+            "claim": "|\\mathbf{a}\\times\\mathbf{b}|=|\\mathbf{a}||\\mathbf{b}|\\sin\\theta",
+            "by": [
+              "#2"
+            ],
+            "note": "$\\theta\\in[0,\\pi]$ 时 $\\sin\\theta\\ge 0$"
+          },
+          {
+            "id": "4",
+            "claim": "\\mathbf{a}\\cdot(\\mathbf{a}\\times\\mathbf{b})=0,\\ \\mathbf{b}\\cdot(\\mathbf{a}\\times\\mathbf{b})=0",
+            "by": [
+              "def-7.5",
+              "def-7.4"
+            ],
+            "note": "直接代入坐标可验证垂直，故向量积垂直于两向量"
+          },
+          {
+            "id": "5",
+            "claim": "\\text{当 }\\theta\\in(0,\\pi)\\text{ 时，}\\mathbf{a},\\mathbf{b},\\mathbf{a}\\times\\mathbf{b}\\ \\text{满足右手法则}",
+            "by": [
+              "def-7.5",
+              "def-7.8"
+            ],
+            "note": "取特例 $\\mathbf{a}=\\mathbf{i},\\mathbf{b}=\\mathbf{j}$ 时 $\\mathbf{i}\\times\\mathbf{j}=\\mathbf{k}$"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.4",
+      "type": "proposition",
+      "number": "命题 7.4",
+      "name": "两向量平行的叉积判别",
+      "name_en": "criterion for parallel vectors via cross product",
+      "aliases": [
+        "向量平行判别",
+        "a//b iff a×b=0",
+        "cross product zero"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.3.2",
+      "section_title": "向量的向量积",
+      "statement": "\\mathbf{a}\\parallel\\mathbf{b}\\iff \\mathbf{a}\\times\\mathbf{b}=\\mathbf{0}.",
+      "symbols": [
+        {
+          "latex": "\\mathbf{a}\\times\\mathbf{b}=\\mathbf{0}",
+          "mean": "向量积为零向量"
+        },
+        {
+          "latex": "\\parallel",
+          "mean": "平行（含零向量情形）"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "prop-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "thm-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.5",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "thm-7.2",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [
+        "prop-7.10",
+        "prop-7.13"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "由向量积的模等于 |a||b|sinθ，sinθ=0 即平行",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\mathbf{a}\\times\\mathbf{b}=\\mathbf{0}\\iff |\\mathbf{a}\\times\\mathbf{b}|=0",
+            "by": [
+              "def-7.5"
+            ],
+            "note": "向量积的模为零当且仅当其为零向量"
+          },
+          {
+            "id": "2",
+            "claim": "|\\mathbf{a}\\times\\mathbf{b}|=|\\mathbf{a}||\\mathbf{b}|\\sin\\theta=0\\iff \\sin\\theta=0\\iff \\theta=0\\ \\text{或}\\ \\pi",
+            "by": [
+              "#1",
+              "thm-7.2",
+              "thm-7.1"
+            ],
+            "note": "$\\theta\\in[0,\\pi]$"
+          },
+          {
+            "id": "3",
+            "claim": "\\mathbf{a}\\parallel\\mathbf{b}",
+            "by": [
+              "#2",
+              "prop-7.1"
+            ],
+            "note": "向量方向相同或相反；零向量情形单独成立"
+          }
+        ]
+      }
+    },
+    {
+      "id": "def-7.6",
+      "type": "definition",
+      "number": "定义 7.6",
+      "name": "向量的混合积",
+      "name_en": "scalar triple product of three vectors",
+      "aliases": [
+        "混合积",
+        "三重数量积",
+        "scalar triple product",
+        "triple product"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.3.2",
+      "section_title": "向量的向量积",
+      "statement": "\\text{三个向量 } \\mathbf{a},\\mathbf{b},\\mathbf{c} \\text{ 的混合积定义为}\\\\\\quad [\\mathbf{a},\\mathbf{b},\\mathbf{c}]=(\\mathbf{a}\\times\\mathbf{b})\\cdot\\mathbf{c}.\\\\\\text{若 } \\mathbf{a}=(a_1,a_2,a_3),\\ \\mathbf{b}=(b_1,b_2,b_3),\\ \\mathbf{c}=(c_1,c_2,c_3),\\ \\text{则}\\\\\\quad [\\mathbf{a},\\mathbf{b},\\mathbf{c}]=\\begin{vmatrix}a_1&a_2&a_3\\\\b_1&b_2&b_3\\\\c_1&c_2&c_3\\end{vmatrix}.",
+      "symbols": [
+        {
+          "latex": "[\\mathbf{a},\\mathbf{b},\\mathbf{c}]",
+          "mean": "混合积是一个实数"
+        },
+        {
+          "latex": "(\\mathbf{a}\\times\\mathbf{b})\\cdot\\mathbf{c}",
+          "mean": "先作向量积再作数量积"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.4",
+          "kind": "definition",
+          "note": "定义中引用"
+        },
+        {
+          "ref": "def-7.5",
+          "kind": "definition",
+          "note": "定义中引用"
+        }
+      ],
+      "used_by": [
+        "prop-7.8",
+        "prop-7.9",
+        "prop-7.13"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{定义条款：先作向量积，再与第三个向量作数量积}",
+            "by": [
+              "def-7.5",
+              "def-7.4"
+            ],
+            "note": "结合了向量积与数量积"
+          },
+          {
+            "id": "2",
+            "claim": "[\\mathbf{a},\\mathbf{b},\\mathbf{c}]=(\\mathbf{a}\\times\\mathbf{b})\\cdot\\mathbf{c}",
+            "by": [
+              "#1"
+            ],
+            "note": "按定义写开"
+          },
+          {
+            "id": "3",
+            "claim": "(\\mathbf{a}\\times\\mathbf{b})\\cdot\\mathbf{c}=\\begin{vmatrix}a_1&a_2&a_3\\\\b_1&b_2&b_3\\\\c_1&c_2&c_3\\end{vmatrix}",
+            "by": [
+              "#2",
+              "def-7.5",
+              "def-7.4"
+            ],
+            "note": "按坐标展开即得三阶行列式"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.8",
+      "type": "proposition",
+      "number": "命题 7.8",
+      "name": "混合积的几何意义与共面条件",
+      "name_en": "geometric meaning of the scalar triple product and coplanarity",
+      "aliases": [
+        "混合积的几何意义",
+        "平行六面体体积",
+        "三向量共面",
+        "coplanar condition"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.3.2",
+      "section_title": "向量的向量积",
+      "statement": "\\text{以 } \\mathbf{a},\\mathbf{b},\\mathbf{c} \\text{ 为邻边的平行六面体的体积为 } V=|[\\mathbf{a},\\mathbf{b},\\mathbf{c}]|;\\\\\\mathbf{a},\\mathbf{b},\\mathbf{c} \\text{ 共面}\\iff [\\mathbf{a},\\mathbf{b},\\mathbf{c}]=0.",
+      "symbols": [
+        {
+          "latex": "|[\\mathbf{a},\\mathbf{b},\\mathbf{c}]|",
+          "mean": "平行六面体的体积"
+        },
+        {
+          "latex": "[\\mathbf{a},\\mathbf{b},\\mathbf{c}]=0",
+          "mean": "三向量共面的充要条件"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "thm-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "thm-7.2",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.6",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [
+        "prop-7.9",
+        "prop-7.13"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "以 a×b 为底面法向量，体积 = 底面积 × 高",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{底面为以 } \\mathbf{a},\\mathbf{b} \\text{ 为邻边的平行四边形，面积 } S=|\\mathbf{a}\\times\\mathbf{b}|",
+            "by": [
+              "thm-7.2"
+            ],
+            "note": "$|\\mathbf{a}\\times\\mathbf{b}|=|\\mathbf{a}||\\mathbf{b}|\\sin\\theta$"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{高 } h=|\\mathbf{c}||\\cos\\varphi|\\ \\text{（}\\varphi \\text{ 为 } \\mathbf{c} \\text{ 与 } \\mathbf{a}\\times\\mathbf{b} \\text{ 的夹角）}",
+            "by": [
+              "thm-7.1"
+            ],
+            "note": "把 $\\mathbf{c}$ 投影到法向量方向"
+          },
+          {
+            "id": "3",
+            "claim": "V=Sh=|\\mathbf{a}\\times\\mathbf{b}||\\mathbf{c}||\\cos\\varphi|=|(\\mathbf{a}\\times\\mathbf{b})\\cdot\\mathbf{c}|=|[\\mathbf{a},\\mathbf{b},\\mathbf{c}]|",
+            "by": [
+              "#1",
+              "#2",
+              "def-7.6"
+            ],
+            "note": "体积等于混合积的绝对值"
+          },
+          {
+            "id": "4",
+            "claim": "\\mathbf{a},\\mathbf{b},\\mathbf{c}\\ \\text{共面}\\iff V=0\\iff [\\mathbf{a},\\mathbf{b},\\mathbf{c}]=0",
+            "by": [
+              "#3"
+            ],
+            "note": "共面时高为零，体积为零；反之体积为零时三向量共面"
+          }
+        ]
+      }
+    },
+    {
+      "id": "def-7.9",
+      "type": "definition",
+      "number": "定义 7.9",
+      "name": "平面的法向量",
+      "name_en": "normal vector of a plane",
+      "aliases": [
+        "法向量",
+        "平面法向量",
+        "normal vector",
+        "normal of a plane"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.4.1",
+      "section_title": "平面",
+      "statement": "\\text{垂直于平面 } \\pi \\text{ 的非零向量 } \\mathbf{n} \\text{ 称为平面 } \\pi \\text{ 的法向量；}\\\\\\pm\\dfrac{\\mathbf{n}}{|\\mathbf{n}|}\\ \\text{是平面 } \\pi \\text{ 的两个单位法向量}.",
+      "symbols": [
+        {
+          "latex": "\\mathbf{n}=(A,B,C)",
+          "mean": "平面 $\\pi$ 的法向量，$A,B,C$ 不全为零"
+        },
+        {
+          "latex": "\\pm\\dfrac{\\mathbf{n}}{|\\mathbf{n}|}",
+          "mean": "两个方向相反的单位法向量"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.8",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "prop-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.4",
+          "kind": "definition",
+          "note": "定义中引用"
+        },
+        {
+          "ref": "thm-7.1",
+          "kind": "definition",
+          "note": "定义中引用"
+        }
+      ],
+      "used_by": [
+        "prop-7.9"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{定义条款：与平面内任意向量都垂直的非零向量称为法向量}",
+            "by": [
+              "def-7.4",
+              "thm-7.1"
+            ],
+            "note": "垂直等价于数量积为零"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{若 } \\mathbf{n} \\text{ 是法向量，则 } \\dfrac{\\mathbf{n}}{|\\mathbf{n}|} \\text{ 是单位法向量}",
+            "by": [
+              "#1",
+              "def-7.8"
+            ],
+            "note": "单位化保持方向，大小变为 1"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{同一条直线的法向量平行，故所有单位法向量只差一个符号}",
+            "by": [
+              "#2",
+              "prop-7.1"
+            ],
+            "note": "两个相反的单位法向量"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.9",
+      "type": "proposition",
+      "number": "命题 7.9",
+      "name": "平面的方程（点法式、一般式、截距式、三点式）",
+      "name_en": "equations of a plane",
+      "aliases": [
+        "平面方程",
+        "点法式方程",
+        "平面一般式方程",
+        "截距式方程",
+        "三点式方程",
+        "equation of a plane"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.4.1",
+      "section_title": "平面",
+      "statement": "\\text{设平面 } \\pi \\text{ 过点 } M_0(x_0,y_0,z_0),\\ \\text{法向量 } \\mathbf{n}=(A,B,C)\\ne\\mathbf{0}.\\ \\text{则}\\\\(1)\\ \\text{点法式：}A(x-x_0)+B(y-y_0)+C(z-z_0)=0;\\\\(2)\\ \\text{一般式：}Ax+By+Cz+D=0\\ (A,B,C\\ \\text{不全为零});\\\\(3)\\ \\text{截距式：}\\dfrac{x}{a}+\\dfrac{y}{b}+\\dfrac{z}{c}=1\\ (a,b,c\\ne 0);\\\\(4)\\ \\text{三点式：过不共线三点 } P_1,P_2,P_3 \\text{ 的平面方程为}\\\\\\begin{vmatrix}x-x_1&y-y_1&z-z_1\\\\x_2-x_1&y_2-y_1&z_2-z_1\\\\x_3-x_1&y_3-y_1&z_3-z_1\\end{vmatrix}=0.",
+      "symbols": [
+        {
+          "latex": "\\mathbf{n}=(A,B,C)",
+          "mean": "法向量；一般式中 $x,y,z$ 的系数就是法向量的坐标"
+        },
+        {
+          "latex": "a,b,c",
+          "mean": "平面在三条坐标轴上的截距"
+        },
+        {
+          "latex": "P_1,P_2,P_3",
+          "mean": "不共线的三个点，确定唯一平面"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.4",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.6",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "prop-7.8",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.9",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [
+        "prop-7.10",
+        "prop-7.11",
+        "prop-7.12"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "由法向量垂直于平面内任意向量得点法式；展开与整理得其余形式",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "M(x,y,z)\\in\\pi\\iff \\mathbf{n}\\cdot\\overrightarrow{M_0M}=0\\iff A(x-x_0)+B(y-y_0)+C(z-z_0)=0",
+            "by": [
+              "def-7.9",
+              "def-7.4",
+              "def-7.1"
+            ],
+            "note": "点法式方程；$\\overrightarrow{M_0M}=(x-x_0,y-y_0,z-z_0)$"
+          },
+          {
+            "id": "2",
+            "claim": "Ax+By+Cz+D=0,\\quad D=-(Ax_0+By_0+Cz_0)",
+            "by": [
+              "#1"
+            ],
+            "note": "展开即得一般式；反之一般式表示以 $(A,B,C)$ 为法向量的平面"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{若平面与三轴交于 }(a,0,0),(0,b,0),(0,0,c),\\ \\text{则 } \\dfrac{x}{a}+\\dfrac{y}{b}+\\dfrac{z}{c}=1",
+            "by": [
+              "#2"
+            ],
+            "note": "把三点坐标代入一般式解出系数，取 $A=1/a,\\ B=1/b,\\ C=1/c$"
+          },
+          {
+            "id": "4",
+            "claim": "M\\in\\pi\\iff [\\overrightarrow{P_1M},\\overrightarrow{P_1P_2},\\overrightarrow{P_1P_3}]=0",
+            "by": [
+              "prop-7.8"
+            ],
+            "note": "四点共面等价于三向量共面"
+          },
+          {
+            "id": "5",
+            "claim": "\\begin{vmatrix}x-x_1&y-y_1&z-z_1\\\\x_2-x_1&y_2-y_1&z_2-z_1\\\\x_3-x_1&y_3-y_1&z_3-z_1\\end{vmatrix}=0",
+            "by": [
+              "#4",
+              "def-7.6"
+            ],
+            "note": "把混合积写成行列式即得三点式方程"
+          }
+        ]
+      }
+    },
+    {
+      "id": "def-7.10",
+      "type": "definition",
+      "number": "定义 7.10",
+      "name": "直线的方向向量",
+      "name_en": "direction vector of a line",
+      "aliases": [
+        "方向向量",
+        "直线方向向量",
+        "direction vector"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.4.2",
+      "section_title": "直线",
+      "statement": "\\text{平行于直线 } l \\text{ 的非零向量 } \\mathbf{s} \\text{ 称为直线 } l \\text{ 的方向向量；}\\\\\\dfrac{\\mathbf{s}}{|\\mathbf{s}|}\\ \\text{是直线 } l \\text{ 的单位方向向量}.",
+      "symbols": [
+        {
+          "latex": "\\mathbf{s}=(m,n,p)",
+          "mean": "直线 $l$ 的方向向量，$m,n,p$ 不全为零"
+        },
+        {
+          "latex": "\\dfrac{\\mathbf{s}}{|\\mathbf{s}|}",
+          "mean": "单位方向向量"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.1",
+          "kind": "definition",
+          "note": "定义中引用"
+        },
+        {
+          "ref": "def-7.8",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "prop-7.1",
+          "kind": "definition",
+          "note": "定义中引用"
+        }
+      ],
+      "used_by": [
+        "prop-7.10"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{定义条款：与直线平行的非零向量称为方向向量}",
+            "by": [
+              "def-7.1",
+              "prop-7.1"
+            ],
+            "note": "方向向量刻画直线的方向"
+          },
+          {
+            "id": "2",
+            "claim": "\\mathbf{s}\\ \\text{与 } \\mathbf{s}/|\\mathbf{s}|\\ \\text{同向，且后者是单位向量}",
+            "by": [
+              "#1",
+              "def-7.8"
+            ],
+            "note": "方向向量不唯一，彼此相差非零常数倍"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.10",
+      "type": "proposition",
+      "number": "命题 7.10",
+      "name": "直线方程（参数式、标准式、两点式、一般式）",
+      "name_en": "equations of a line in space",
+      "aliases": [
+        "直线方程",
+        "参数式方程",
+        "点向式方程",
+        "对称式方程",
+        "直线一般式",
+        "equation of a line"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.4.2",
+      "section_title": "直线",
+      "statement": "\\text{设直线 } l \\text{ 过点 } M_0(x_0,y_0,z_0),\\ \\text{方向向量 } \\mathbf{s}=(m,n,p)\\ne\\mathbf{0}.\\ \\text{则}\\\\(1)\\ \\text{参数式：}x=x_0+mt,\\quad y=y_0+nt,\\quad z=z_0+pt\\ (t\\in\\mathbb{R});\\\\(2)\\ \\text{标准式（点向式）：}\\dfrac{x-x_0}{m}=\\dfrac{y-y_0}{n}=\\dfrac{z-z_0}{p};\\\\(3)\\ \\text{两点式：过 }M_1,M_2\\text{ 时 } \\dfrac{x-x_1}{x_2-x_1}=\\dfrac{y-y_1}{y_2-y_1}=\\dfrac{z-z_1}{z_2-z_1};\\\\(4)\\ \\text{一般式：两不平行平面的交线 } \\begin{cases}A_1x+B_1y+C_1z+D_1=0\\\\A_2x+B_2y+C_2z+D_2=0\\end{cases},\\ \\text{方向向量 } \\mathbf{s}=\\mathbf{n}_1\\times\\mathbf{n}_2.",
+      "symbols": [
+        {
+          "latex": "\\mathbf{s}=(m,n,p)",
+          "mean": "方向向量；分母为零时相应分子也为零，该式为约定记号"
+        },
+        {
+          "latex": "\\mathbf{n}_1,\\mathbf{n}_2",
+          "mean": "两相交平面的法向量"
+        },
+        {
+          "latex": "t",
+          "mean": "参数，可消去得到标准式"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.7",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.3",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "prop-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.5",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "thm-7.2",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "prop-7.4",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "prop-7.9",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.10",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [
+        "prop-7.12",
+        "prop-7.13"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "由 M0M 与方向向量平行引入参数，消去参数得标准式；一般式取两平面法向量的向量积",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "M(x,y,z)\\in l\\iff \\overrightarrow{M_0M}=t\\mathbf{s}\\ (t\\in\\mathbb{R})",
+            "by": [
+              "def-7.10",
+              "prop-7.1"
+            ],
+            "note": "两点连线与方向向量平行"
+          },
+          {
+            "id": "2",
+            "claim": "x=x_0+mt,\\ y=y_0+nt,\\ z=z_0+pt",
+            "by": [
+              "#1",
+              "def-7.1",
+              "def-7.3"
+            ],
+            "note": "参数式；$t$ 取遍实数"
+          },
+          {
+            "id": "3",
+            "claim": "\\dfrac{x-x_0}{m}=\\dfrac{y-y_0}{n}=\\dfrac{z-z_0}{p}",
+            "by": [
+              "#2"
+            ],
+            "note": "消去参数 $t$ 得标准式；分母为零时按分子也为零理解"
+          },
+          {
+            "id": "4",
+            "claim": "\\text{取方向向量 } \\overrightarrow{M_1M_2}=(x_2-x_1,y_2-y_1,z_2-z_1)\\ \\text{得两点式}",
+            "by": [
+              "#3",
+              "def-7.7"
+            ],
+            "note": "$M_1,M_2$ 在直线上"
+          },
+          {
+            "id": "5",
+            "claim": "\\text{两平面交线的方向向量 } \\mathbf{s}=\\mathbf{n}_1\\times\\mathbf{n}_2",
+            "by": [
+              "prop-7.9",
+              "def-7.5",
+              "thm-7.2",
+              "prop-7.4"
+            ],
+            "note": "交线同时垂直于两法向量，故平行于它们的叉积"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.11",
+      "type": "proposition",
+      "number": "命题 7.11",
+      "name": "点到平面的距离公式",
+      "name_en": "distance from a point to a plane",
+      "aliases": [
+        "点到平面距离",
+        "点面距离",
+        "distance from point to plane"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.4.3",
+      "section_title": "平面、直线和点的一些位置关系",
+      "statement": "\\text{点 } P_0(x_0,y_0,z_0) \\text{ 到平面 } \\pi: Ax+By+Cz+D=0 \\text{ 的距离为}\\\\d=\\dfrac{|Ax_0+By_0+Cz_0+D|}{\\sqrt{A^2+B^2+C^2}}.",
+      "symbols": [
+        {
+          "latex": "\\mathbf{n}=(A,B,C)",
+          "mean": "平面 $\\pi$ 的法向量"
+        },
+        {
+          "latex": "d",
+          "mean": "点到平面的最短距离"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.8",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.4",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "thm-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "prop-7.9",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "取平面上一点，把距离化为向量在法向量上的投影长",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{任取 } P_1(x_1,y_1,z_1)\\in\\pi,\\ \\text{则 } Ax_1+By_1+Cz_1+D=0",
+            "by": [
+              "prop-7.9"
+            ],
+            "note": "$P_1$ 满足平面方程"
+          },
+          {
+            "id": "2",
+            "claim": "\\overrightarrow{P_0P_1}\\cdot\\mathbf{n}=A(x_1-x_0)+B(y_1-y_0)+C(z_1-z_0)=-(Ax_0+By_0+Cz_0+D)",
+            "by": [
+              "#1",
+              "def-7.4",
+              "def-7.1"
+            ],
+            "note": "代入 $P_1$ 的方程消去 $x_1,y_1,z_1$"
+          },
+          {
+            "id": "3",
+            "claim": "d=\\left|\\dfrac{\\overrightarrow{P_0P_1}\\cdot\\mathbf{n}}{|\\mathbf{n}|}\\right|=\\dfrac{|Ax_0+By_0+Cz_0+D|}{\\sqrt{A^2+B^2+C^2}}",
+            "by": [
+              "#2",
+              "thm-7.1",
+              "def-7.8"
+            ],
+            "note": "$d$ 是向量 $\\overrightarrow{P_0P_1}$ 在法向量上投影的绝对值"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.12",
+      "type": "proposition",
+      "number": "命题 7.12",
+      "name": "平面、直线间的夹角公式",
+      "name_en": "angles between planes, lines, and a line and a plane",
+      "aliases": [
+        "两平面的夹角",
+        "两直线的夹角",
+        "直线与平面的夹角",
+        "夹角公式",
+        "angle between planes",
+        "angle between lines"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.4.3",
+      "section_title": "平面、直线和点的一些位置关系",
+      "statement": "(1)\\ \\text{两平面 } \\pi_1: A_1x+B_1y+C_1z+D_1=0,\\ \\pi_2: A_2x+B_2y+C_2z+D_2=0\\ \\text{的夹角 } \\theta\\in[0,\\pi/2]:\\\\\\cos\\theta=\\dfrac{|A_1A_2+B_1B_2+C_1C_2|}{\\sqrt{A_1^2+B_1^2+C_1^2}\\sqrt{A_2^2+B_2^2+C_2^2}};\\\\(2)\\ \\text{两直线方向向量 } \\mathbf{s}_1,\\mathbf{s}_2\\ \\text{的夹角 } \\varphi\\in[0,\\pi/2]:\\ \\cos\\varphi=\\dfrac{|\\mathbf{s}_1\\cdot\\mathbf{s}_2|}{|\\mathbf{s}_1||\\mathbf{s}_2|};\\\\(3)\\ \\text{直线（方向向量 } \\mathbf{s}\\text{）与平面（法向量 } \\mathbf{n}\\text{）的夹角 } \\alpha\\in[0,\\pi/2]:\\ \\sin\\alpha=\\dfrac{|\\mathbf{s}\\cdot\\mathbf{n}|}{|\\mathbf{s}||\\mathbf{n}|}.",
+      "symbols": [
+        {
+          "latex": "\\theta,\\varphi",
+          "mean": "两平面或两直线的夹角，取锐角或直角"
+        },
+        {
+          "latex": "\\alpha",
+          "mean": "直线与平面的夹角，是直线与它在平面上投影的夹角"
+        },
+        {
+          "latex": "\\pi_1\\perp\\pi_2\\iff \\mathbf{n}_1\\cdot\\mathbf{n}_2=0",
+          "mean": "垂直的判别"
+        },
+        {
+          "latex": "l\\perp\\pi\\iff \\mathbf{s}\\parallel\\mathbf{n}",
+          "mean": "直线垂直于平面的判别"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.8",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "thm-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "prop-7.9",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "prop-7.10",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "把平面、直线分别用其法向量、方向向量表示，再用数量积求夹角",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{两平面的夹角等于其法向量 } \\mathbf{n}_1,\\mathbf{n}_2 \\text{ 的夹角（取锐角）}",
+            "by": [
+              "prop-7.9",
+              "def-7.8",
+              "thm-7.1"
+            ],
+            "note": "$\\cos\\theta=\\dfrac{|\\mathbf{n}_1\\cdot\\mathbf{n}_2|}{|\\mathbf{n}_1||\\mathbf{n}_2|}$"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{两直线的夹角等于其方向向量 } \\mathbf{s}_1,\\mathbf{s}_2 \\text{ 的夹角（取锐角）}",
+            "by": [
+              "prop-7.10",
+              "thm-7.1"
+            ],
+            "note": "$\\cos\\varphi=\\dfrac{|\\mathbf{s}_1\\cdot\\mathbf{s}_2|}{|\\mathbf{s}_1||\\mathbf{s}_2|}$"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{直线与平面的夹角 } \\alpha=\\dfrac{\\pi}{2}-\\langle\\mathbf{s},\\mathbf{n}\\rangle",
+            "by": [
+              "prop-7.10",
+              "prop-7.9",
+              "thm-7.1"
+            ],
+            "note": "$\\sin\\alpha=|\\cos\\langle\\mathbf{s},\\mathbf{n}\\rangle|=\\dfrac{|\\mathbf{s}\\cdot\\mathbf{n}|}{|\\mathbf{s}||\\mathbf{n}|}$"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.13",
+      "type": "proposition",
+      "number": "命题 7.13",
+      "name": "异面直线间的距离公式",
+      "name_en": "distance between two skew lines",
+      "aliases": [
+        "异面直线距离",
+        "两异面直线间的距离",
+        "公垂线",
+        "distance between skew lines"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.4.3",
+      "section_title": "平面、直线和点的一些位置关系",
+      "statement": "\\text{设两直线 } l_1,l_2 \\text{ 分别过点 } M_1,M_2,\\ \\text{方向向量为 } \\mathbf{s}_1,\\mathbf{s}_2,\\ \\mathbf{s}_1\\times\\mathbf{s}_2\\ne\\mathbf{0}.\\ \\text{则}\\\\(1)\\ l_1,l_2 \\text{ 共面}\\iff [\\overrightarrow{M_1M_2},\\mathbf{s}_1,\\mathbf{s}_2]=0;\\\\(2)\\ \\text{当 } l_1,l_2 \\text{ 为异面直线时，它们之间的距离为}\\\\d=\\dfrac{|[\\overrightarrow{M_1M_2},\\mathbf{s}_1,\\mathbf{s}_2]|}{|\\mathbf{s}_1\\times\\mathbf{s}_2|}.",
+      "symbols": [
+        {
+          "latex": "\\mathbf{s}_1,\\mathbf{s}_2",
+          "mean": "两直线的方向向量"
+        },
+        {
+          "latex": "[\\overrightarrow{M_1M_2},\\mathbf{s}_1,\\mathbf{s}_2]",
+          "mean": "以公垂线方向为法向的平行六面体体积"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "thm-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.5",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "thm-7.2",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "prop-7.4",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.6",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "prop-7.8",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "prop-7.10",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "共面向量混合积为零；异面距离是向量 M1M2 在公垂线方向上的投影长",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "l_1,l_2\\ \\text{共面}\\iff \\overrightarrow{M_1M_2},\\mathbf{s}_1,\\mathbf{s}_2\\ \\text{共面}\\iff [\\overrightarrow{M_1M_2},\\mathbf{s}_1,\\mathbf{s}_2]=0",
+            "by": [
+              "prop-7.8",
+              "prop-7.10"
+            ],
+            "note": "方向向量与连线向量共面"
+          },
+          {
+            "id": "2",
+            "claim": "\\mathbf{s}_1\\times\\mathbf{s}_2\\ne\\mathbf{0}\\ \\text{是公垂线的方向向量}",
+            "by": [
+              "def-7.5",
+              "thm-7.2",
+              "prop-7.4"
+            ],
+            "note": "同时垂直于两方向向量"
+          },
+          {
+            "id": "3",
+            "claim": "d=\\left|\\overrightarrow{M_1M_2}\\cdot\\dfrac{\\mathbf{s}_1\\times\\mathbf{s}_2}{|\\mathbf{s}_1\\times\\mathbf{s}_2|}\\right|=\\dfrac{|[\\overrightarrow{M_1M_2},\\mathbf{s}_1,\\mathbf{s}_2]|}{|\\mathbf{s}_1\\times\\mathbf{s}_2|}",
+            "by": [
+              "#2",
+              "thm-7.1",
+              "def-7.6"
+            ],
+            "note": "公垂线段长等于平行六面体的高，也等于连线在公垂线方向的投影长"
+          }
+        ]
+      }
+    },
+    {
+      "id": "def-7.11",
+      "type": "definition",
+      "number": "定义 7.11",
+      "name": "曲面方程与空间曲线方程",
+      "name_en": "equations of a surface and a space curve",
+      "aliases": [
+        "曲面方程",
+        "空间曲线",
+        "曲线的一般方程",
+        "surface equation"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.5.1",
+      "section_title": "曲面",
+      "statement": "\\text{若曲面 } S \\text{ 上任一点的坐标满足方程 } F(x,y,z)=0,\\ \\text{而不在 } S \\text{ 上的点的坐标都不满足该方程，}\\text{则称 } F(x,y,z)=0 \\text{ 为曲面 } S \\text{ 的方程}.\\\\\\text{空间曲线可表示为两曲面的交线 } \\begin{cases}F(x,y,z)=0\\\\G(x,y,z)=0\\end{cases},\\ \\text{称为曲线的一般式方程}.",
+      "symbols": [
+        {
+          "latex": "F(x,y,z)=0",
+          "mean": "曲面的隐式方程"
+        },
+        {
+          "latex": "\\begin{cases}F=0\\\\G=0\\end{cases}",
+          "mean": "两曲面的交线即空间曲线的一般方程"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-1.4",
+          "kind": "definition",
+          "note": "定义中引用"
+        },
+        {
+          "ref": "def-7.1",
+          "kind": "definition",
+          "note": "定义中引用"
+        }
+      ],
+      "used_by": [
+        "prop-7.14",
+        "prop-7.15",
+        "prop-7.16",
+        "prop-7.17",
+        "prop-7.18",
+        "prop-7.19",
+        "prop-7.20",
+        "prop-7.21"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{定义条款：曲面上的点与方程的解集一一对应}",
+            "by": [
+              "def-1.4",
+              "def-7.1"
+            ],
+            "note": "方程 $F(x,y,z)=0$ 的解集构成空间中的曲面"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{曲面 } S \\text{ 的方程 } F(x,y,z)=0\\ \\text{中的 } x,y,z \\text{ 表示点的坐标}",
+            "by": [
+              "#1"
+            ],
+            "note": "三元方程的解集在 $\\mathbb{R}^3$ 中表示曲面"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{两曲面 } F=0,\\ G=0 \\text{ 的公共点构成空间曲线，其方程为联立方程组}",
+            "by": [
+              "#1"
+            ],
+            "note": "两曲面相交得出一条曲线"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.14",
+      "type": "proposition",
+      "number": "命题 7.14",
+      "name": "球面的方程",
+      "name_en": "equation of a sphere",
+      "aliases": [
+        "球面方程",
+        "球的标准方程",
+        "sphere equation"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.5.1",
+      "section_title": "曲面",
+      "statement": "\\text{球心为 } M_0(x_0,y_0,z_0)\\text{、半径为 }R\\text{ 的球面方程为}\\\\(x-x_0)^2+(y-y_0)^2+(z-z_0)^2=R^2.",
+      "symbols": [
+        {
+          "latex": "M_0(x_0,y_0,z_0)",
+          "mean": "球心坐标"
+        },
+        {
+          "latex": "R",
+          "mean": "球半径，$R>0$"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.7",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.11",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "设球面上动点 M，由 |M0M|=R 写出距离的平方",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "M(x,y,z)\\ \\text{在球面上}\\iff |M_0M|=R",
+            "by": [
+              "def-7.7",
+              "def-7.11"
+            ],
+            "note": "球面是与定点距离为常数的点的轨迹"
+          },
+          {
+            "id": "2",
+            "claim": "(x-x_0)^2+(y-y_0)^2+(z-z_0)^2=R^2",
+            "by": [
+              "#1",
+              "def-7.7"
+            ],
+            "note": "由两点间距离公式两边平方"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.15",
+      "type": "proposition",
+      "number": "命题 7.15",
+      "name": "二次曲面的标准方程",
+      "name_en": "standard equations of quadric surfaces",
+      "aliases": [
+        "二次曲面",
+        "椭球面",
+        "单叶双曲面",
+        "双叶双曲面",
+        "椭圆抛物面",
+        "双曲抛物面",
+        "马鞍面",
+        "quadric surface"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.5.2",
+      "section_title": "二次曲面",
+      "statement": "\\text{二次曲面的标准方程（}a,b,c>0\\text{）：}\\\\\\text{(1) 椭球面：}\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}+\\dfrac{z^2}{c^2}=1;\\\\\\text{(2) 单叶双曲面：}\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}-\\dfrac{z^2}{c^2}=1;\\\\\\text{(3) 双叶双曲面：}\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}-\\dfrac{z^2}{c^2}=-1\\ \\left(\\text{即 }\\dfrac{z^2}{c^2}-\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1\\right);\\\\\\text{(4) 椭圆抛物面：}z=\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2};\\\\\\text{(5) 双曲抛物面（马鞍面）：}z=\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}.",
+      "symbols": [
+        {
+          "latex": "a,b,c",
+          "mean": "二次曲面的半轴（或开口大小参数）"
+        },
+        {
+          "latex": "\\text{截痕法}",
+          "mean": "用平行于坐标平面的平面去截曲面，由截痕了解曲面形状"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.11",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "将每个标准方程写成二次曲面形式，并用截痕法分析其形状",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{椭球面 } \\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}+\\dfrac{z^2}{c^2}=1:\\ \\text{以 } z=z_0 \\text{ 截得椭圆，}|z_0|\\le c",
+            "by": [
+              "def-7.11"
+            ],
+            "note": "三个平方项系数同号，曲面有界且关于三个坐标面对称"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{单叶双曲面以 } z=z_0 \\text{ 截得椭圆；双叶双曲面在 }|z_0|<c \\text{ 时无截痕，}|z_0|\\ge c \\text{ 时截得椭圆}",
+            "by": [
+              "def-7.11"
+            ],
+            "note": "平方项系数符号不同是判别双曲面的关键"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{椭圆抛物面与双曲抛物面均以 } z=z_0 \\text{ 截得二次曲线，}\\text{双曲抛物面呈马鞍形}",
+            "by": [
+              "def-7.11"
+            ],
+            "note": "抛物面方程中不含 $z^2$ 项"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.16",
+      "type": "proposition",
+      "number": "命题 7.16",
+      "name": "柱面方程",
+      "name_en": "equation of a cylindrical surface",
+      "aliases": [
+        "柱面",
+        "柱面方程",
+        "二次柱面",
+        "圆柱面",
+        "cylindrical surface"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.5.3",
+      "section_title": "柱面、旋转面和锥面",
+      "statement": "\\text{准线为 } xOy \\text{ 平面上的曲线 } F(x,y)=0\\text{、母线平行于 }z\\text{ 轴的柱面方程为 } F(x,y)=0;\\\\\\text{类似地， } G(y,z)=0\\ \\text{表示母线平行于 }x\\text{ 轴的柱面，} H(z,x)=0\\ \\text{表示母线平行于 }y\\text{ 轴的柱面}.\\\\\\text{例如 } x^2+y^2=R^2\\ \\text{是圆柱面，} y^2=2px\\ \\text{是抛物柱面，} \\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1\\ \\text{是双曲柱面}.",
+      "symbols": [
+        {
+          "latex": "\\text{准线}",
+          "mean": "被平行移动的直线所沿的曲线"
+        },
+        {
+          "latex": "\\text{母线}",
+          "mean": "平移过程中任一位置所在的直线"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.11",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [
+        "prop-7.20"
+      ],
+      "proof": {
+        "in_book": true,
+        "method": "点在柱面上等价于其投影落在准线上",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "P(x,y,z)\\in\\text{柱面}\\iff P'(x,y,0)\\in\\text{准线}\\iff F(x,y)=0",
+            "by": [
+              "def-7.11"
+            ],
+            "note": "母线平行于 $z$ 轴，点的 $z$ 坐标任意"
+          },
+          {
+            "id": "2",
+            "claim": "F(x,y)=0\\ \\text{与 } z \\text{ 无关，故表示母线平行于 }z\\text{ 轴的柱面}",
+            "by": [
+              "#1"
+            ],
+            "note": "沿 $z$ 方向拉伸准线得到柱面"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{同理，缺 }x\\text{ 的方程表示母线平行 }x\\text{ 轴的柱面，缺 }y\\text{ 的表示母线平行 }y\\text{ 轴的柱面}",
+            "by": [
+              "#1"
+            ],
+            "note": "如 $x^2+y^2=R^2$ 缺 $z$，是圆柱面"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.17",
+      "type": "proposition",
+      "number": "命题 7.17",
+      "name": "旋转面方程",
+      "name_en": "equation of a surface of revolution",
+      "aliases": [
+        "旋转面",
+        "旋转面方程",
+        "曲面绕轴旋转",
+        "surface of revolution"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.5.3",
+      "section_title": "柱面、旋转面和锥面",
+      "statement": "\\text{设 } yOz \\text{ 坐标平面上的曲线 } C:\\ F(y,z)=0\\ (x=0).\\ \\text{则}\\\\(1)\\ C \\text{ 绕 } z \\text{ 轴旋转所得旋转面方程为 } F\\left(\\pm\\sqrt{x^2+y^2},\\ z\\right)=0;\\\\(2)\\ C \\text{ 绕 } y \\text{ 轴旋转所得旋转面方程为 } F\\left(y,\\ \\pm\\sqrt{x^2+z^2}\\right)=0.",
+      "symbols": [
+        {
+          "latex": "F(y,z)=0",
+          "mean": "$yOz$ 平面（即 $x=0$）上的母线（子午线）"
+        },
+        {
+          "latex": "\\pm\\sqrt{x^2+y^2}",
+          "mean": "旋转面内的点到 $z$ 轴的距离"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.7",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.11",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "旋转时点到轴的距离不变、轴向坐标不变，代入原曲线方程",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{绕 } z \\text{ 轴旋转：点 }(x,y,z)\\ \\text{到 } z \\text{ 轴的距离为 } \\sqrt{x^2+y^2}",
+            "by": [
+              "def-7.7"
+            ],
+            "note": "$z$ 坐标保持不变"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{母线点 }(0,y_1,z)\\ \\text{的纵坐标 } |y_1|=\\sqrt{x^2+y^2}",
+            "by": [
+              "#1"
+            ],
+            "note": "旋转前后到 $z$ 轴距离相等"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{代入 } F(y_1,z)=0\\ \\text{得 } F\\left(\\pm\\sqrt{x^2+y^2},z\\right)=0",
+            "by": [
+              "#2",
+              "def-7.11"
+            ],
+            "note": "$y_1$ 可正可负，取 $\\pm$；绕 $y$ 轴时 $x$ 换成 $\\pm\\sqrt{x^2+z^2}$"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.18",
+      "type": "proposition",
+      "number": "命题 7.18",
+      "name": "锥面方程",
+      "name_en": "equation of a conical surface",
+      "aliases": [
+        "锥面",
+        "锥面方程",
+        "二次锥面",
+        "圆锥面",
+        "conical surface"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.5.3",
+      "section_title": "柱面、旋转面和锥面",
+      "statement": "\\text{以原点为顶点、准线为平面 } z=c\\ (c\\ne 0)\\ \\text{上的曲线 } f(x,y)=0\\ \\text{的锥面方程为}\\\\f\\left(\\dfrac{cx}{z},\\ \\dfrac{cy}{z}\\right)=0\\quad(z\\ne 0).\\\\\\text{特别地，顶点在原点的锥面方程是齐次方程 } F(tx,ty,tz)=t^nF(x,y,z).",
+      "symbols": [
+        {
+          "latex": "\\text{顶点}",
+          "mean": "锥面所有母线所过的一个定点"
+        },
+        {
+          "latex": "f(x,y)=0\\ (z=c)",
+          "mean": "准线；过顶点的直线与准线的交点沿准线移动"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "prop-7.1",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.11",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "锥面上点与准线上的点、顶点共线，按比例代入准线方程",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{设 } M(x,y,z)\\ \\text{在锥面上，直线 } OM \\text{ 与准线交于 } M_1(x_1,y_1,c)",
+            "by": [
+              "prop-7.1",
+              "def-7.11"
+            ],
+            "note": "$OM_1$ 与 $OM$ 共线"
+          },
+          {
+            "id": "2",
+            "claim": "(x_1,y_1,c)=\\lambda(x,y,z)\\ \\Rightarrow\\ x_1=\\dfrac{cx}{z},\\ y_1=\\dfrac{cy}{z}",
+            "by": [
+              "#1"
+            ],
+            "note": "$z\\ne 0$ 时由 $c=\\lambda z$ 求出 $\\lambda=c/z$"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{代入 } f(x_1,y_1)=0\\ \\text{得 } f\\left(\\dfrac{cx}{z},\\dfrac{cy}{z}\\right)=0;\\ \\text{它是关于 }x,y,z\\text{ 的齐次方程}",
+            "by": [
+              "#2",
+              "def-7.11"
+            ],
+            "note": "乘以 $z^n$ 后为 $n$ 次齐次方程"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.19",
+      "type": "proposition",
+      "number": "命题 7.19",
+      "name": "空间曲线的参数方程与圆柱螺旋线",
+      "name_en": "parametric equations of space curves and the circular helix",
+      "aliases": [
+        "空间曲线参数方程",
+        "螺旋线",
+        "圆柱螺旋线",
+        "helix",
+        "parametric space curve"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.5.4",
+      "section_title": "空间曲线",
+      "statement": "\\text{空间曲线可用参数方程表示：}\\\\x=x(t),\\quad y=y(t),\\quad z=z(t),\\quad t\\in[\\alpha,\\beta].\\\\\\text{圆柱螺旋线：}x=a\\cos\\omega t,\\quad y=a\\sin\\omega t,\\quad z=vt\\ (a>0,\\ \\omega\\ne 0).",
+      "symbols": [
+        {
+          "latex": "t",
+          "mean": "参数，$t$ 变化时点 $(x(t),y(t),z(t))$ 描出曲线"
+        },
+        {
+          "latex": "a,\\omega,v",
+          "mean": "螺旋线的半径、角速度与沿轴速度"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.11",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "点绕轴以角速度 ω 旋转并以匀速沿轴移动，写出坐标关于 t 的函数",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{动点在垂直于 } z \\text{ 轴的平面内作半径为 } a \\text{ 的圆周运动，}\\text{转过角 } \\theta=\\omega t",
+            "by": [
+              "def-7.11"
+            ],
+            "note": "$x=a\\cos\\theta,\\ y=a\\sin\\theta$"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{同时沿 } z \\text{ 轴以速度 } v \\text{ 匀速移动，} z=vt",
+            "by": [
+              "#1"
+            ],
+            "note": "两种运动合成"
+          },
+          {
+            "id": "3",
+            "claim": "x=a\\cos\\omega t,\\quad y=a\\sin\\omega t,\\quad z=vt",
+            "by": [
+              "#1",
+              "#2"
+            ],
+            "note": "消去 $t$ 可得 $x^2+y^2=a^2$，故螺旋线在圆柱面上"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.20",
+      "type": "proposition",
+      "number": "命题 7.20",
+      "name": "空间曲线在坐标平面上的投影",
+      "name_en": "projection of a space curve onto a coordinate plane",
+      "aliases": [
+        "投影柱面",
+        "投影曲线",
+        "曲线投影",
+        "projection of a space curve"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.5.5",
+      "section_title": "空间曲线在坐标平面上的投影",
+      "statement": "\\text{设空间曲线 } C:\\ \\begin{cases}F(x,y,z)=0\\\\G(x,y,z)=0\\end{cases}.\\ \\text{从方程组中消去 } z \\text{ 得 } H(x,y)=0,\\ \\text{则 } H(x,y)=0 \\text{ 是 } C \\text{沿 } z \\text{ 轴方向的投影柱面，}\\\\C \\text{ 在 } xOy \\text{ 平面上的投影曲线为 } \\begin{cases}H(x,y)=0\\\\z=0\\end{cases}.\\\\\\text{同理，消去 } x\\ (\\text{或 } y)\\ \\text{可得 } C \\text{ 在 } yOz\\ (\\text{或 } zOx) \\text{ 平面上的投影曲线}.\\\\\\text{投影柱面与投影曲线可能只是方程所表示曲面或曲线的一部分}.",
+      "symbols": [
+        {
+          "latex": "H(x,y)=0",
+          "mean": "消去 $z$ 后的投影柱面方程（母线平行于 $z$ 轴）"
+        },
+        {
+          "latex": "z=0",
+          "mean": "$xOy$ 坐标平面的方程"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-7.11",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "prop-7.16",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "曲线上的点投影到 xOy 平面时 z 坐标变为 0，消去 z 得投影柱面方程",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{曲线 } C \\text{ 上任一点的投影 }(x,y,0)\\ \\text{满足同一 } (x,y)\\text{ 关系}",
+            "by": [
+              "def-7.11",
+              "prop-7.16"
+            ],
+            "note": "投影是沿 $z$ 轴的平行投影"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{从 } F=0,\\ G=0 \\text{ 中消去 } z \\text{ 得 } H(x,y)=0\\ \\text{（投影柱面）}",
+            "by": [
+              "#1"
+            ],
+            "note": "$H(x,y)$ 是与 $z$ 无关的曲线方程"
+          },
+          {
+            "id": "3",
+            "claim": "\\text{投影曲线为 } \\begin{cases}H(x,y)=0\\\\z=0\\end{cases}",
+            "by": [
+              "#2",
+              "def-7.11"
+            ],
+            "note": "投影柱面与 $xOy$ 平面的交线；同理可得其他坐标面上的投影"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prop-7.21",
+      "type": "proposition",
+      "number": "命题 7.21",
+      "name": "曲面的参数方程（球面的参数方程）",
+      "name_en": "parametric equations of a surface (sphere)",
+      "aliases": [
+        "曲面参数方程",
+        "球面参数方程",
+        "参数曲面",
+        "parametric surface"
+      ],
+      "origin": "source",
+      "chapter": 7,
+      "chapter_title": "向量代数与空间解析几何",
+      "section": "7.5.6",
+      "section_title": "曲面的参数方程",
+      "statement": "\\text{曲面 } S \\text{ 可用双参数方程表示：}\\\\x=x(u,v),\\quad y=y(u,v),\\quad z=z(u,v)\\quad((u,v)\\in\\Delta).\\\\\\text{球面 } x^2+y^2+z^2=R^2 \\text{ 的参数方程为}\\\\x=R\\sin\\varphi\\cos\\theta,\\quad y=R\\sin\\varphi\\sin\\theta,\\quad z=R\\cos\\varphi,\\\\0\\le\\varphi\\le\\pi,\\quad 0\\le\\theta\\le2\\pi.",
+      "symbols": [
+        {
+          "latex": "u,v",
+          "mean": "双参数；固定一个参数得到曲面上的曲线（坐标曲线）"
+        },
+        {
+          "latex": "\\varphi,\\theta",
+          "mean": "球坐标意义下的极角与方位角"
+        }
+      ],
+      "deps": [
+        {
+          "ref": "def-1.4",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.8",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        },
+        {
+          "ref": "def-7.11",
+          "kind": "proof",
+          "note": "证明步骤中引用"
+        }
+      ],
+      "used_by": [],
+      "proof": {
+        "in_book": true,
+        "method": "引入两个参数，将曲面上的点用 (u,v) 表示；球面用球坐标参数化",
+        "steps": [
+          {
+            "id": "1",
+            "claim": "\\text{曲面 } S \\text{ 的点集可参数化为 } (x(u,v),y(u,v),z(u,v))",
+            "by": [
+              "def-7.11",
+              "def-1.4"
+            ],
+            "note": "两个参数的函数给出曲面的参数方程"
+          },
+          {
+            "id": "2",
+            "claim": "\\text{令 } \\varphi \\text{ 为 } OM \\text{ 与 } z \\text{ 轴正向的夹角，}\\theta \\text{ 为 } OP \\text{ 与 } x \\text{ 轴正向的夹角}",
+            "by": [
+              "#1",
+              "def-7.8"
+            ],
+            "note": "$|OP|=R\\sin\\varphi$，于是 $x=R\\sin\\varphi\\cos\\theta$，$y=R\\sin\\varphi\\sin\\theta$，$z=R\\cos\\varphi$"
+          },
+          {
+            "id": "3",
+            "claim": "x^2+y^2+z^2=R^2\\sin^2\\varphi+R^2\\cos^2\\varphi=R^2",
+            "by": [
+              "#2"
+            ],
+            "note": "验证参数方程确为球面方程"
+          }
+        ]
+      }
     }
   ],
   "graph": {
@@ -18090,6 +20993,12 @@
         "label": "数列是定义域为正整数集的映射"
       },
       {
+        "source": "def-1.3",
+        "target": "def-7.1",
+        "kind": "definition",
+        "label": "定义中引用"
+      },
+      {
         "source": "def-1.4",
         "target": "def-1.5",
         "kind": "definition",
@@ -18166,6 +21075,18 @@
         "target": "def-6.5",
         "kind": "definition",
         "label": "线性相关性是函数之间的关系"
+      },
+      {
+        "source": "def-1.4",
+        "target": "def-7.11",
+        "kind": "definition",
+        "label": "定义中引用"
+      },
+      {
+        "source": "def-1.4",
+        "target": "prop-7.21",
+        "kind": "proof",
+        "label": "证明步骤中引用"
       },
       {
         "source": "def-1.5",
@@ -20836,6 +23757,588 @@
         "target": "prop-6.16",
         "kind": "proof",
         "label": "预测步用欧拉格式"
+      },
+      {
+        "source": "def-7.7",
+        "target": "def-7.8",
+        "kind": "definition",
+        "label": "定义中引用"
+      },
+      {
+        "source": "def-7.7",
+        "target": "thm-7.1",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.7",
+        "target": "prop-7.10",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.7",
+        "target": "prop-7.14",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.7",
+        "target": "prop-7.17",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.1",
+        "target": "def-7.7",
+        "kind": "definition",
+        "label": "定义中引用"
+      },
+      {
+        "source": "def-7.1",
+        "target": "def-7.8",
+        "kind": "definition",
+        "label": "定义中引用"
+      },
+      {
+        "source": "def-7.1",
+        "target": "def-7.2",
+        "kind": "definition",
+        "label": "定义中引用"
+      },
+      {
+        "source": "def-7.1",
+        "target": "def-7.3",
+        "kind": "definition",
+        "label": "定义中引用"
+      },
+      {
+        "source": "def-7.1",
+        "target": "prop-7.1",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.1",
+        "target": "prop-7.5",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.1",
+        "target": "prop-7.2",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.1",
+        "target": "def-7.4",
+        "kind": "definition",
+        "label": "定义中引用"
+      },
+      {
+        "source": "def-7.1",
+        "target": "def-7.5",
+        "kind": "definition",
+        "label": "定义中引用"
+      },
+      {
+        "source": "def-7.1",
+        "target": "prop-7.9",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.1",
+        "target": "def-7.10",
+        "kind": "definition",
+        "label": "定义中引用"
+      },
+      {
+        "source": "def-7.1",
+        "target": "prop-7.10",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.1",
+        "target": "prop-7.11",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.1",
+        "target": "def-7.11",
+        "kind": "definition",
+        "label": "定义中引用"
+      },
+      {
+        "source": "def-7.8",
+        "target": "def-7.3",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.8",
+        "target": "prop-7.1",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.8",
+        "target": "def-7.4",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.8",
+        "target": "thm-7.1",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.8",
+        "target": "prop-7.7",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.8",
+        "target": "prop-7.6",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.8",
+        "target": "def-7.5",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.8",
+        "target": "thm-7.2",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.8",
+        "target": "def-7.9",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.8",
+        "target": "def-7.10",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.8",
+        "target": "prop-7.11",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.8",
+        "target": "prop-7.12",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.8",
+        "target": "prop-7.21",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.2",
+        "target": "def-7.8",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.2",
+        "target": "prop-7.2",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.2",
+        "target": "prop-7.3",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.2",
+        "target": "prop-7.7",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.3",
+        "target": "prop-7.1",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.3",
+        "target": "prop-7.7",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.3",
+        "target": "prop-7.6",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.3",
+        "target": "prop-7.10",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.1",
+        "target": "prop-7.5",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.1",
+        "target": "prop-7.2",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.1",
+        "target": "prop-7.3",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.1",
+        "target": "prop-7.4",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.1",
+        "target": "def-7.9",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.1",
+        "target": "def-7.10",
+        "kind": "definition",
+        "label": "定义中引用"
+      },
+      {
+        "source": "prop-7.1",
+        "target": "prop-7.10",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.1",
+        "target": "prop-7.18",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.2",
+        "target": "prop-7.3",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.4",
+        "target": "thm-7.1",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.4",
+        "target": "prop-7.7",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.4",
+        "target": "thm-7.2",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.4",
+        "target": "def-7.6",
+        "kind": "definition",
+        "label": "定义中引用"
+      },
+      {
+        "source": "def-7.4",
+        "target": "def-7.9",
+        "kind": "definition",
+        "label": "定义中引用"
+      },
+      {
+        "source": "def-7.4",
+        "target": "prop-7.9",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.4",
+        "target": "prop-7.11",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "thm-7.1",
+        "target": "prop-7.7",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "thm-7.1",
+        "target": "prop-7.6",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "thm-7.1",
+        "target": "thm-7.2",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "thm-7.1",
+        "target": "prop-7.4",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "thm-7.1",
+        "target": "prop-7.8",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "thm-7.1",
+        "target": "def-7.9",
+        "kind": "definition",
+        "label": "定义中引用"
+      },
+      {
+        "source": "thm-7.1",
+        "target": "prop-7.11",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "thm-7.1",
+        "target": "prop-7.12",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "thm-7.1",
+        "target": "prop-7.13",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.5",
+        "target": "thm-7.2",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.5",
+        "target": "prop-7.4",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.5",
+        "target": "def-7.6",
+        "kind": "definition",
+        "label": "定义中引用"
+      },
+      {
+        "source": "def-7.5",
+        "target": "prop-7.10",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.5",
+        "target": "prop-7.13",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "thm-7.2",
+        "target": "prop-7.4",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "thm-7.2",
+        "target": "prop-7.8",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "thm-7.2",
+        "target": "prop-7.10",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "thm-7.2",
+        "target": "prop-7.13",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.4",
+        "target": "prop-7.10",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.4",
+        "target": "prop-7.13",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.6",
+        "target": "prop-7.8",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.6",
+        "target": "prop-7.9",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.6",
+        "target": "prop-7.13",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.8",
+        "target": "prop-7.9",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.8",
+        "target": "prop-7.13",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.9",
+        "target": "prop-7.9",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.9",
+        "target": "prop-7.10",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.9",
+        "target": "prop-7.11",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.9",
+        "target": "prop-7.12",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.10",
+        "target": "prop-7.10",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.10",
+        "target": "prop-7.12",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.10",
+        "target": "prop-7.13",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.11",
+        "target": "prop-7.14",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.11",
+        "target": "prop-7.15",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.11",
+        "target": "prop-7.16",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.11",
+        "target": "prop-7.17",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.11",
+        "target": "prop-7.18",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.11",
+        "target": "prop-7.19",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.11",
+        "target": "prop-7.20",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "def-7.11",
+        "target": "prop-7.21",
+        "kind": "proof",
+        "label": "证明步骤中引用"
+      },
+      {
+        "source": "prop-7.16",
+        "target": "prop-7.20",
+        "kind": "proof",
+        "label": "证明步骤中引用"
       }
     ]
   }
